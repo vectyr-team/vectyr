@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import { Cta } from "@/components/home/HomeUi";
 import { supabase } from "@/integrations/supabase/client";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SEOHead from "@/components/SEOHead";
@@ -98,9 +98,9 @@ const FAQs = () => {
               Book a free demo of Vectyr BrandOS and get an honest read on your brand situation to get total clarity on
               whether it's a fit or not.
             </p>
-            <a href="/call" className="mt-8">
-              <Button size="lg">Discovery Call</Button>
-            </a>
+            <Cta href="/call" className="mt-8">
+              Discovery Call
+            </Cta>
           </div>
         </section>
       </main>

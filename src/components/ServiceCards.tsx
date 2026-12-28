@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { Button } from "@/components/ui/button";
+import { Cta } from "@/components/home/HomeUi";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
@@ -93,14 +93,12 @@ const ServiceCards = () => {
                 </DialogDescription>
               </DialogHeader>
               <div className="mt-4">
-                <Button asChild size="lg">
-                  <a
-                    href={open.cta_link || "/contact"}
-                    {...(isExternal(open.cta_link) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    {open.cta_label?.trim() || "I want this"}
-                  </a>
-                </Button>
+                <Cta
+                  href={open.cta_link || "/contact"}
+                  {...(isExternal(open.cta_link) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {open.cta_label?.trim() || "I want this"}
+                </Cta>
               </div>
             </>
           )}

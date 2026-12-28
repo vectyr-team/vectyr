@@ -1,10 +1,9 @@
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { usePageMeta, useBusinessInfo } from "@/hooks/use-seo-data";
 import { ServiceJsonLd, BreadcrumbListJsonLd } from "@/components/JsonLd";
-import { Button } from "@/components/ui/button";
+import { Cta } from "@/components/home/HomeUi";
 import bodXWatermark from "@/assets/bodX-watermark.svg";
 
 const features = [
@@ -72,9 +71,7 @@ const BrandOS = () => {
               That is what installed looks like.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 mt-8">
-              <Link to="/call">
-                <Button size="lg">See BrandOS in Action</Button>
-              </Link>
+              <Cta href="/call">See BrandOS in Action</Cta>
             </div>
           </div>
         </section>
@@ -271,9 +268,7 @@ const BrandOS = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8">
-              <Link to="/call">
-                <Button size="lg">See BrandOS in Action</Button>
-              </Link>
+              <Cta href="/call">See BrandOS in Action</Cta>
             </div>
           </div>
         </section>

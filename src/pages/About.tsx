@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
+import { Cta } from "@/components/home/HomeUi";
 import ctaBg from "@/assets/cta-bg.jpg";
 import Header from "@/components/Header";
 import steveTall from "@/assets/steve-tall.jpg";
@@ -140,9 +139,9 @@ const About = () => {
               </p>
 
               <div className="pt-2">
-                <a href="https://buy.cakejerky.com" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg">Buy Cake Jerky</Button>
-                </a>
+                <Cta href="https://buy.cakejerky.com" target="_blank" rel="noopener noreferrer">
+                  Buy Cake Jerky
+                </Cta>
               </div>
             </div>
           </div>
@@ -220,9 +219,7 @@ const About = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Link to="/call">
-              <Button size="lg">Discovery Call</Button>
-            </Link>
+            <Cta href="/call">Discovery Call</Cta>
           </div>
         </div>
       </section>

@@ -1,10 +1,9 @@
-import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { usePageMeta, useBusinessInfo } from "@/hooks/use-seo-data";
 import { ServiceJsonLd, BreadcrumbListJsonLd } from "@/components/JsonLd";
-import { Button } from "@/components/ui/button";
+import { Cta } from "@/components/home/HomeUi";
 import bodXWatermark from "@/assets/bodX-watermark.svg";
 
 const problems = [
@@ -65,9 +64,9 @@ const SiteOps = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6 mt-8">
-              <a href="https://buy.stripe.com/9B67sK81Kdc3fdv3bC0ZW0r" target="_blank" rel="noopener noreferrer">
-                <Button size="lg">Get SiteOps for Your Site</Button>
-              </a>
+              <Cta href="https://buy.stripe.com/9B67sK81Kdc3fdv3bC0ZW0r" target="_blank" rel="noopener noreferrer">
+                Get SiteOps for Your Site
+              </Cta>
             </div>
           </div>
         </section>
@@ -204,9 +203,9 @@ const SiteOps = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8">
-              <a href="https://buy.stripe.com/9B67sK81Kdc3fdv3bC0ZW0r" target="_blank" rel="noopener noreferrer">
-                <Button size="lg">Get SiteOps for Your Site</Button>
-              </a>
+              <Cta href="https://buy.stripe.com/9B67sK81Kdc3fdv3bC0ZW0r" target="_blank" rel="noopener noreferrer">
+                Get SiteOps for Your Site
+              </Cta>
             </div>
           </div>
         </section>

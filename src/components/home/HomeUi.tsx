@@ -1,4 +1,5 @@
 import type { MouseEventHandler, ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 // Large price with a raised, smaller dollar sign
 export const Big = ({ n }: { n: number }) => (
@@ -57,21 +58,28 @@ interface LinkButtonProps {
   children: ReactNode;
   className?: string;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
+  target?: string;
+  rel?: string;
 }
 
-// The brand's slanted button
-export const Cta = ({ href, children, className = "" }: LinkButtonProps) => (
-  <a
+// Site pages (starting with one slash) navigate in-app; everything else is a normal link
+const ButtonLink = ({ href, ...rest }: Omit<LinkButtonProps, "children"> & { children: ReactNode }) =>
+  /^\/(?!\/)/.test(href) ? <Link to={href} {...rest} /> : <a href={href} {...rest} />;
+
+// The one primary button used across the public site
+export const Cta = ({ href, children, className = "", ...rest }: LinkButtonProps) => (
+  <ButtonLink
     href={href}
+    {...rest}
     className={
-      "home-btn home-skew inline-flex items-center justify-center bg-flame hover:bg-flame-hot text-paper font-bold text-[19px] px-8 min-h-[56px] rounded-[6px] " +
+      "home-btn home-btn-primary home-skew btn-shine inline-flex items-center justify-center bg-flame hover:bg-flame-hot text-paper font-bold text-[19px] px-8 min-h-[56px] rounded-[6px] " +
       className
     }
   >
     <span>
       {children} <Arrow />
     </span>
-  </a>
+  </ButtonLink>
 );
 
 export const Ghost = ({
@@ -79,11 +87,11 @@ export const Ghost = ({
   children,
   className = "",
   light = false,
-  onClick,
+  ...rest
 }: LinkButtonProps & { light?: boolean }) => (
-  <a
+  <ButtonLink
     href={href}
-    onClick={onClick}
+    {...rest}
     className={
       "home-btn home-skew inline-flex items-center justify-center border-2 " +
       (light ? "border-void/25 hover:border-void text-void" : "border-mist/30 hover:border-mist text-mist") +
@@ -92,7 +100,7 @@ export const Ghost = ({
     }
   >
     <span>{children}</span>
-  </a>
+  </ButtonLink>
 );
 
 // A full-bleed brand background with a legibility wash
