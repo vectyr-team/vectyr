@@ -66,14 +66,23 @@ interface LinkButtonProps {
 const ButtonLink = ({ href, ...rest }: Omit<LinkButtonProps, "children"> & { children: ReactNode }) =>
   /^\/(?!\/)/.test(href) ? <Link to={href} {...rest} /> : <a href={href} {...rest} />;
 
+// The two button looks used across the public site. Same size, shape and type;
+// primary is filled orange, secondary is outlined (light = on a light background).
+const buttonBase =
+  "home-btn home-skew inline-flex items-center justify-center font-bold text-[19px] px-8 min-h-[56px] rounded-[6px] ";
+export const primaryButtonClass = buttonBase + "home-btn-primary btn-shine bg-flame hover:bg-flame-hot text-paper";
+export const secondaryButtonClass = (light = false) =>
+  buttonBase +
+  "border-2 " +
+  (light ? "border-void/25 hover:border-void text-void" : "border-mist/30 hover:border-mist text-mist");
+
 // The one primary button used across the public site
 export const Cta = ({ href, children, className = "", ...rest }: LinkButtonProps) => (
   <ButtonLink
     href={href}
     {...rest}
     className={
-      "home-btn home-btn-primary home-skew btn-shine inline-flex items-center justify-center bg-flame hover:bg-flame-hot text-paper font-bold text-[19px] px-8 min-h-[56px] rounded-[6px] " +
-      className
+      primaryButtonClass + " " + className
     }
   >
     <span>
@@ -93,10 +102,7 @@ export const Ghost = ({
     href={href}
     {...rest}
     className={
-      "home-btn home-skew inline-flex items-center justify-center border-2 " +
-      (light ? "border-void/25 hover:border-void text-void" : "border-mist/30 hover:border-mist text-mist") +
-      " font-semibold text-[17px] px-7 min-h-[56px] rounded-[6px] " +
-      className
+      secondaryButtonClass(light) + " " + className
     }
   >
     <span>{children}</span>

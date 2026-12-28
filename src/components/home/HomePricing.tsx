@@ -6,7 +6,7 @@ import {
   planSummary,
   type PlanId,
 } from "@/lib/home-plans";
-import { Big, Cta, Tick } from "./HomeUi";
+import { Big, Cta, Tick, primaryButtonClass, secondaryButtonClass } from "./HomeUi";
 
 interface PickProps {
   picked: PlanId[];
@@ -44,17 +44,18 @@ const Plans = ({ picked, toggle }: PickProps) => (
             onClick={() => toggle(s.id)}
             aria-pressed={on}
             className={
-              "home-btn mt-10 inline-flex items-center justify-center gap-2 rounded-[6px] px-5 min-h-[52px] font-bold " +
-              (on ? "bg-flame text-paper" : "border-2 border-void/25 text-void hover:border-void")
+              "mt-10 !px-4 " + (on ? primaryButtonClass : secondaryButtonClass(true))
             }
           >
-            {on ? (
-              <>
-                <Tick className="w-5 h-5 text-paper" /> In your plan
-              </>
-            ) : (
-              "Add to my plan"
-            )}
+            <span>
+              {on ? (
+                <>
+                  <Tick className="w-5 h-5 text-paper" /> In your plan
+                </>
+              ) : (
+                "Add to my plan"
+              )}
+            </span>
           </button>
         </article>
       );
