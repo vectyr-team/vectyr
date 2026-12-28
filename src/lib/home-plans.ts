@@ -113,18 +113,16 @@ export const BRAND_OPTIONS: BrandOption[] = [
 /** "Brand refresh, $5,500 one-time", or just the name for "No brand work". */
 export const brandLabel = (b: BrandOption) => (b.id === "none" ? b.name : `${b.name}, ${money(b.price)} one-time`);
 
-const SERVICE_SLUGS: Record<PlanId, string> = {
-  seo: "local-seo-aeo",
-  meta: "meta-ads",
-  web: "custom-website",
-};
-
-/** Discovery call link carrying the visitor's plan choices. Commas between services stay unencoded. */
+/**
+ * Discovery call link carrying the visitor's plan choices. The booking form only prefills when
+ * values match its option labels exactly, so names are sent (encoded), with unencoded commas between services.
+ */
 export function buildCallUrl(picked: PlanId[], brand: BrandOptionId = "none") {
   const { chosen, total } = planSummary(picked);
   const params: string[] = [];
-  if (chosen.length) params.push("services=" + chosen.map((s) => SERVICE_SLUGS[s.id]).join(","));
-  if (brand !== "none") params.push("brand_option=" + brand);
+  if (chosen.length) params.push("services=" + chosen.map((s) => encodeURIComponent(s.name)).join(","));
+  const brandOption = BRAND_OPTIONS.find((b) => b.id === brand);
+  if (brandOption && brandOption.id !== "none") params.push("brand_option=" + encodeURIComponent(brandOption.name));
   if (chosen.length) params.push("plan_total=" + total);
   return params.length ? `${BOOK_URL}?${params.join("&")}` : BOOK_URL;
 }

@@ -46,23 +46,34 @@ describe("discovery call link from the plan builder", () => {
   });
 
   it("carries one plan and its total, without a brand option", () => {
-    expect(buildCallUrl(["meta"], "none")).toBe("https://vectyr.com/call?services=meta-ads&plan_total=1495");
+    expect(buildCallUrl(["meta"], "none")).toBe("https://vectyr.com/call?services=Meta%20Ad%20Lead%20Gen&plan_total=1495");
   });
 
   it("carries two plans in order with a brand option and the discounted total", () => {
     expect(buildCallUrl(["meta", "seo"], "rebrand")).toBe(
-      "https://vectyr.com/call?services=local-seo-aeo,meta-ads&brand_option=rebrand&plan_total=2240",
+      "https://vectyr.com/call?services=Local%20SEO%20%2B%20AEO,Meta%20Ad%20Lead%20Gen&brand_option=Rebrand&plan_total=2240",
     );
   });
 
   it("carries all three plans with the $500 discount", () => {
     expect(buildCallUrl(["web", "seo", "meta"], "none")).toBe(
-      "https://vectyr.com/call?services=local-seo-aeo,meta-ads,custom-website&plan_total=2985",
+      "https://vectyr.com/call?services=Local%20SEO%20%2B%20AEO,Meta%20Ad%20Lead%20Gen,Custom%20Website&plan_total=2985",
     );
   });
 
+  it("decodes back to the booking form's exact option labels, keeping the plus sign", () => {
+    const url = buildCallUrl(["seo", "meta"], "brand-refresh");
+    expect(url).toContain("%2B");
+    expect(url).not.toContain("+");
+    const params = new URL(url).searchParams;
+    expect(params.get("services")).toBe("Local SEO + AEO,Meta Ad Lead Gen");
+    expect(params.get("services")!.split(",")[0]).toBe("Local SEO + AEO");
+    expect(params.get("brand_option")).toBe("Brand refresh");
+    expect(params.get("plan_total")).toBe("2240");
+  });
+
   it("carries only the brand option when no plan is picked", () => {
-    expect(buildCallUrl([], "new-brand")).toBe("https://vectyr.com/call?brand_option=new-brand");
+    expect(buildCallUrl([], "new-brand")).toBe("https://vectyr.com/call?brand_option=New%20brand");
   });
 
   it("labels brand options with their one-time prices", () => {
