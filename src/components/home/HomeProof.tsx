@@ -118,13 +118,6 @@ const HomeProof = () => {
                   </figure>
                 );
               })}
-              <div className="break-inside-avoid rounded-[6px] border-2 border-dashed border-coal/40 p-6">
-                <div className="font-bold text-flame-deep">Placeholder for Steve</div>
-                <p className="mt-1 text-coal">
-                  A tracked client result goes here, such as booked jobs per month or cost per lead, once one is
-                  ready to publish.
-                </p>
-              </div>
             </div>
           </>
         )}
