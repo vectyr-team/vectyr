@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { BOOK_URL, PLANS, money, planSummary, type PlanId } from "@/lib/home-plans";
+import {
+  BRAND_OPTIONS,
+  PLANS,
+  brandLabel,
+  buildCallUrl,
+  money,
+  planSummary,
+  type BrandOptionId,
+  type PlanId,
+} from "@/lib/home-plans";
 import { Big, Cta, Tick } from "./HomeUi";
 
 interface PickProps {
@@ -56,8 +65,14 @@ const Plans = ({ picked, toggle }: PickProps) => (
   </div>
 );
 
-const Builder = ({ picked, toggle }: PickProps) => {
+interface BuilderProps extends PickProps {
+  brand: BrandOptionId;
+  setBrand: (id: BrandOptionId) => void;
+}
+
+const Builder = ({ picked, toggle, brand, setBrand }: BuilderProps) => {
   const { chosen, list, off, total, term, next } = planSummary(picked);
+  const brandChoice = BRAND_OPTIONS.find((b) => b.id === brand);
   return (
     <div id="build" className="mt-14 sm:mt-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       <div className="lg:col-span-5">
@@ -92,6 +107,35 @@ const Builder = ({ picked, toggle }: PickProps) => {
             );
           })}
         </div>
+        <fieldset className="mt-8">
+          <legend className="font-semibold text-void">Add brand work (optional)</legend>
+          <div className="mt-3 space-y-3">
+            {BRAND_OPTIONS.map((b) => {
+              const on = brand === b.id;
+              return (
+                <label
+                  key={b.id}
+                  htmlFor={"brand-" + b.id}
+                  className={
+                    "flex items-center gap-4 min-h-[44px] rounded-[6px] border-2 px-5 py-4 cursor-pointer transition-colors " +
+                    (on ? "border-flame bg-paper" : "border-hairline bg-paper/60 hover:border-iron")
+                  }
+                >
+                  <input
+                    id={"brand-" + b.id}
+                    type="radio"
+                    name="brand-option"
+                    value={b.id}
+                    checked={on}
+                    onChange={() => setBrand(b.id)}
+                    className="w-5 h-5 accent-flame"
+                  />
+                  <span className="flex-1 font-semibold text-void">{brandLabel(b)}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
       </div>
       <div className="lg:col-span-7 lg:border-l lg:border-hairline lg:pl-16">
         <div className="text-[15px] text-slate">Your monthly retainer</div>
@@ -131,8 +175,14 @@ const Builder = ({ picked, toggle }: PickProps) => {
               <dd className="text-right text-void">HighLevel account and reporting</dd>
             </div>
           )}
+          {brandChoice && brandChoice.id !== "none" && (
+            <div className="flex justify-between gap-6">
+              <dt className="text-iron">Brand work</dt>
+              <dd className="text-right text-void">{brandLabel(brandChoice)}</dd>
+            </div>
+          )}
         </dl>
-        <Cta href={BOOK_URL} className="mt-10 w-full sm:w-auto">
+        <Cta href={buildCallUrl(picked, brand)} className="mt-10 w-full sm:w-auto">
           {chosen.length ? "Book a call about this plan" : "Book a discovery call"}
         </Cta>
       </div>
@@ -142,6 +192,7 @@ const Builder = ({ picked, toggle }: PickProps) => {
 
 const HomePricing = () => {
   const [picked, setPicked] = useState<PlanId[]>(["meta"]);
+  const [brand, setBrand] = useState<BrandOptionId>("none");
   const toggle = (id: PlanId) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
     <section id="plans" className="relative overflow-hidden bg-mist text-void scroll-mt-16 lg:scroll-mt-[68px]">
@@ -155,7 +206,7 @@ const HomePricing = () => {
           </p>
         </div>
         <Plans picked={picked} toggle={toggle} />
-        <Builder picked={picked} toggle={toggle} />
+        <Builder picked={picked} toggle={toggle} brand={brand} setBrand={setBrand} />
       </div>
     </section>
   );

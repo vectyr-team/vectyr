@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { PLANS, planSummary } from "@/lib/home-plans";
+import { BRAND_OPTIONS, PLANS, brandLabel, buildCallUrl, planSummary } from "@/lib/home-plans";
 
 describe("home plan builder", () => {
   it("charges the listed monthly prices", () => {
@@ -37,5 +37,40 @@ describe("home plan builder", () => {
     expect(planSummary(["meta"]).term).toBe("Month to month");
     expect(planSummary([]).term).toBe("");
     expect(planSummary([]).total).toBe(0);
+  });
+});
+
+describe("discovery call link from the plan builder", () => {
+  it("is the plain link with nothing picked", () => {
+    expect(buildCallUrl([], "none")).toBe("https://vectyr.com/call");
+  });
+
+  it("carries one plan and its total, without a brand option", () => {
+    expect(buildCallUrl(["meta"], "none")).toBe("https://vectyr.com/call?services=meta-ads&plan_total=1495");
+  });
+
+  it("carries two plans in order with a brand option and the discounted total", () => {
+    expect(buildCallUrl(["meta", "seo"], "rebrand")).toBe(
+      "https://vectyr.com/call?services=local-seo-aeo,meta-ads&brand_option=rebrand&plan_total=2240",
+    );
+  });
+
+  it("carries all three plans with the $500 discount", () => {
+    expect(buildCallUrl(["web", "seo", "meta"], "none")).toBe(
+      "https://vectyr.com/call?services=local-seo-aeo,meta-ads,custom-website&plan_total=2985",
+    );
+  });
+
+  it("carries only the brand option when no plan is picked", () => {
+    expect(buildCallUrl([], "new-brand")).toBe("https://vectyr.com/call?brand_option=new-brand");
+  });
+
+  it("labels brand options with their one-time prices", () => {
+    expect(BRAND_OPTIONS.map(brandLabel)).toEqual([
+      "No brand work",
+      "Brand refresh, $5,500 one-time",
+      "Rebrand, $6,500 one-time",
+      "New brand, $7,500 one-time",
+    ]);
   });
 });

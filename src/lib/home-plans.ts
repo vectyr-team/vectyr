@@ -93,3 +93,38 @@ export function planSummary(picked: PlanId[]) {
           : "Pick plans to see your monthly price.";
   return { chosen, list, off, total, term, next };
 }
+
+export type BrandOptionId = "none" | "brand-refresh" | "rebrand" | "new-brand";
+
+export interface BrandOption {
+  id: BrandOptionId;
+  name: string;
+  price: number;
+}
+
+/** Optional one-time brand work. Never part of the monthly total. */
+export const BRAND_OPTIONS: BrandOption[] = [
+  { id: "none", name: "No brand work", price: 0 },
+  { id: "brand-refresh", name: "Brand refresh", price: 5500 },
+  { id: "rebrand", name: "Rebrand", price: 6500 },
+  { id: "new-brand", name: "New brand", price: 7500 },
+];
+
+/** "Brand refresh, $5,500 one-time", or just the name for "No brand work". */
+export const brandLabel = (b: BrandOption) => (b.id === "none" ? b.name : `${b.name}, ${money(b.price)} one-time`);
+
+const SERVICE_SLUGS: Record<PlanId, string> = {
+  seo: "local-seo-aeo",
+  meta: "meta-ads",
+  web: "custom-website",
+};
+
+/** Discovery call link carrying the visitor's plan choices. Commas between services stay unencoded. */
+export function buildCallUrl(picked: PlanId[], brand: BrandOptionId = "none") {
+  const { chosen, total } = planSummary(picked);
+  const params: string[] = [];
+  if (chosen.length) params.push("services=" + chosen.map((s) => SERVICE_SLUGS[s.id]).join(","));
+  if (brand !== "none") params.push("brand_option=" + brand);
+  if (chosen.length) params.push("plan_total=" + total);
+  return params.length ? `${BOOK_URL}?${params.join("&")}` : BOOK_URL;
+}
