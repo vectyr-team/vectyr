@@ -2,6 +2,7 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import heroOwner from "@/assets/home-hero-owner.webp.asset.json";
 import orangeStripes from "@/assets/orange-cropped.png.asset.json";
 import { BOOK_URL } from "@/lib/home-plans";
+import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Cta, Ghost, Tick } from "./HomeUi";
 
 const TRADES = [
@@ -53,7 +54,9 @@ const scrollToPlans = (e: MouseEvent<HTMLAnchorElement>) => {
   window.history.replaceState(null, "", "#plans");
 };
 
-const HomeHero = () => (
+const HomeHero = () => {
+  const visualRef = useScrollAnimation<HTMLElement>();
+  return (
   <section className="relative overflow-hidden bg-gradient-to-t from-mist to-paper text-void pt-16 lg:pt-[68px] lg:min-h-[100svh] flex flex-col">
     {/* Brand corner stripe, bottom-right only */}
     <img
@@ -81,17 +84,16 @@ const HomeHero = () => (
         </div>
       </div>
       <div className="lg:col-span-6 relative">
-        <figure className="relative">
+        <figure ref={visualRef} className="home-hero-visual relative">
           <img
             src={heroOwner.url}
             alt="A business owner smiling on the phone at his desk, with a full week of jobs on his calendar screen"
             width={1643}
             height={1080}
-            className="w-full aspect-[3/2] object-cover rounded-[10px] border border-hairline shadow-[0_24px_60px_-24px_hsl(var(--void)/0.45)]"
+            className="home-hero-rise w-full aspect-[3/2] object-cover rounded-[10px] border border-hairline shadow-[0_24px_60px_-24px_hsl(var(--void)/0.45)]"
           />
           <div
-            className="home-settle absolute left-3 sm:-left-8 bottom-3 sm:bottom-10 flex items-center gap-3 rounded-[8px] bg-paper text-void pl-3 pr-4 sm:pr-5 py-2.5 sm:py-3 shadow-[0_16px_40px_-12px_hsl(0_0%_0%/0.6)]"
-            style={{ animationDelay: "500ms" }}
+            className="home-hero-booking-rise absolute left-3 sm:-left-8 bottom-3 sm:bottom-10 flex items-center gap-3 rounded-[8px] bg-paper text-void pl-3 pr-4 sm:pr-5 py-2.5 sm:py-3 shadow-[0_16px_40px_-12px_hsl(0_0%_0%/0.6)]"
           >
             <span className="grid place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-flame text-paper shrink-0">
               <Tick className="w-5 h-5 text-paper" />
@@ -114,6 +116,7 @@ const HomeHero = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default HomeHero;
