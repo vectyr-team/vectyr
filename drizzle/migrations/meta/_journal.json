@@ -29,6 +29,13 @@
       "when": 1794869695329,
       "tag": "0003_public_discovery_call_embed",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798501113951,
+      "tag": "0004_drop_public_page_settings_read",
+      "breakpoints": true
     }
   ]
 }

@@ -42,6 +42,7 @@ export type Database = {
           telephone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address_country?: string
           address_locality?: string
@@ -104,6 +105,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           id?: string
@@ -124,6 +126,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content?: string
@@ -146,6 +149,7 @@ export type Database = {
           instructions: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           instructions?: string
@@ -166,6 +170,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -191,6 +196,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -218,6 +224,7 @@ export type Database = {
           term: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           definition: string
@@ -251,6 +258,7 @@ export type Database = {
           subtitle: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           headline_accent?: string
@@ -296,6 +304,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cta_label?: string
@@ -335,6 +344,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -363,6 +373,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -393,6 +404,7 @@ export type Database = {
           page_slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           form_embed_code?: string | null
@@ -421,6 +433,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chat_widget_code?: string
           created_at?: string
@@ -447,6 +460,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           href: string
@@ -476,6 +490,7 @@ export type Database = {
           tablet_columns: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           desktop_columns?: number
@@ -507,6 +522,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           created_at?: string
@@ -555,6 +571,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -590,6 +607,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -610,7 +628,7 @@ export type Database = {
     }
     Functions: {
       get_discovery_call_embed: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           form_embed_code: string
           form_script_url: string
