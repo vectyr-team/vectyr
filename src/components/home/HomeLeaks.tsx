@@ -1,4 +1,4 @@
-import { MapPinOff, Megaphone, PhoneMissed, MonitorX } from "lucide-react";
+import { MapPinOff, EyeOff, PhoneMissed, MonitorX } from "lucide-react";
 import facets from "@/assets/home-facets-dark.webp.asset.json";
 import { Bg } from "./HomeUi";
 
@@ -9,7 +9,7 @@ const LEAKS = [
     d: "You do great work, and the map pack has never heard of you. Neither has ChatGPT.",
   },
   {
-    icon: Megaphone,
+    icon: EyeOff,
     n: "They never see you.",
     d: "Your competitor’s ad is in their feed tonight. Yours isn’t running.",
   },
