@@ -41,7 +41,7 @@ const HomeLeaks = () => (
       </div>
       <ol className="mt-10 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {LEAKS.map((l, index) => (
-          <li key={l.n} className="flex flex-col rounded-[10px] bg-coal/70 backdrop-blur-sm p-6 lg:p-7">
+          <li data-home-motion="block" style={{ animationDelay: `${index * 90}ms` }} key={l.n} className="flex flex-col rounded-[10px] bg-coal/70 backdrop-blur-sm p-6 lg:p-7">
             <l.icon data-home-motion="icon" aria-hidden="true" className="mb-5 h-8 w-8 shrink-0 text-primary" style={{ animationDelay: `${index * 70}ms` }} strokeWidth={1.75} />
             <h3 className="font-headline tracking-[-0.03em] text-[24px] text-paper">{l.n}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-mist/75">{l.d}</p>

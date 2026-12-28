@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Only explicitly marked graphics move. Text and card containers stay still.
+// Only explicitly marked graphics and blocks move. No visibility changes.
 export function useHomeGraphicMotion() {
   const ref = useRef<HTMLElement>(null);
 

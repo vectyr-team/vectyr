@@ -202,7 +202,11 @@ strong, b {
 }
 
 /* ---------- Home page (2027) ---------- */
-/* One-time, transform-only accents. No hidden states or moving text wrappers. */
+/* One-time, transform-only graphics and blocks. No hidden states or text fades. */
+@keyframes home-block-rise {
+  from { transform: translateY(32px); }
+  to { transform: translateY(0); }
+}
 @keyframes home-icon-nudge {
   0% { transform: translateY(6px) rotate(-5deg); }
   65% { transform: translateY(-2px) rotate(2deg); }
@@ -246,6 +250,11 @@ strong, b {
 }
 .home-2027 [data-home-motion="accent"].home-motion-played { animation-name: home-accent-settle; }
 .home-2027 [data-home-motion="stripes"].home-motion-played { animation-name: home-stripes-settle; }
+.home-2027 [data-home-motion="block"].home-motion-played {
+  animation-name: home-block-rise;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 .home-2027 {
   font-size: 17px;

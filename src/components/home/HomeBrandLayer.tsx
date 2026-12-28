@@ -47,8 +47,8 @@ const HomeBrandLayer = () => (
         </p>
       </div>
       <ul className="lg:col-span-12 mt-8 lg:mt-12 grid md:grid-cols-3 gap-4">
-        {BUILDS.map((b) => (
-          <li key={b.n} className="rounded-[10px] bg-coal/70 backdrop-blur-sm p-6 lg:p-7">
+        {BUILDS.map((b, index) => (
+          <li data-home-motion="block" style={{ animationDelay: `${index * 90}ms` }} key={b.n} className="rounded-[10px] bg-coal/70 backdrop-blur-sm p-6 lg:p-7">
             <div className="flex items-center gap-3 font-bold text-lg leading-snug text-paper">
               <span data-home-motion="accent" aria-hidden="true" className="home-skew shrink-0 inline-block w-[6px] h-[18px] bg-flame" />
               {b.n}

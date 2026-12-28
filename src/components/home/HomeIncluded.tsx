@@ -16,8 +16,8 @@ const HomeIncluded = () => (
         Every active retainer comes with this.
       </h2>
       <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-10">
-        {ITEMS.map((it) => (
-          <div key={it.t}>
+        {ITEMS.map((it, index) => (
+          <div data-home-motion="block" style={{ animationDelay: `${index * 90}ms` }} key={it.t}>
             <dt className="text-xl font-bold leading-snug">
               <span data-home-motion="rule" aria-hidden="true" className="block h-[2px] bg-flame mb-4" />
               {it.t}

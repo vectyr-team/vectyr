@@ -82,7 +82,7 @@ const HomeProof = () => {
         ) : (
           <>
             {lead && (
-              <figure className="mt-10 sm:mt-14 grid lg:grid-cols-12 gap-6 lg:gap-12 items-start border-t border-hairline pt-8 sm:pt-10">
+              <figure data-home-motion="block" className="mt-10 sm:mt-14 grid lg:grid-cols-12 gap-6 lg:gap-12 items-start border-t border-hairline pt-8 sm:pt-10">
                 <div className="lg:col-span-3">
                   <Photo r={lead} size="w-20 h-20 sm:w-28 sm:h-28 lg:w-40 lg:h-40" text="text-2xl lg:text-4xl" />
                   <div className="mt-4 font-semibold text-lg">{lead.name}</div>
@@ -100,9 +100,9 @@ const HomeProof = () => {
             )}
 
             <div className="mt-12 sm:mt-16 columns-1 md:columns-2 lg:columns-3 gap-10">
-              {rest.map((r) => {
+              {rest.map((r, index) => {
                 return (
-                  <figure key={r.id} className="break-inside-avoid mb-10 sm:mb-12 border-t border-hairline pt-6">
+                  <figure data-home-motion="block" style={{ animationDelay: `${(index % 3) * 90}ms` }} key={r.id} className="break-inside-avoid mb-10 sm:mb-12 border-t border-hairline pt-6">
                     {r.headline && <div className="font-bold text-flame-deep mb-2">{r.headline}</div>}
                     <blockquote className="text-[16px] leading-[1.65] text-coal">
                       “{r.quote}”

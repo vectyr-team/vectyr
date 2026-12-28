@@ -15,11 +15,11 @@ interface PickProps {
 
 const Plans = ({ picked, toggle }: PickProps) => (
   <div className="grid md:grid-cols-3 gap-px bg-hairline border border-hairline rounded-[10px] overflow-hidden shadow-[0_20px_48px_-24px_hsl(var(--void)/0.35)]">
-    {PLANS.map((s) => {
+    {PLANS.map((s, index) => {
       const on = picked.includes(s.id);
       const lead = s.id === "meta";
       return (
-        <article key={s.id} className={"flex flex-col p-6 sm:p-8 " + (lead ? "bg-frost" : "bg-paper")}>
+        <article data-home-motion="block" style={{ animationDelay: `${index * 90}ms` }} key={s.id} className={"flex flex-col p-6 sm:p-8 " + (lead ? "bg-frost" : "bg-paper")}>
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-headline tracking-[-0.03em] text-[24px] !leading-tight text-void">{s.name}</h3>
           </div>
