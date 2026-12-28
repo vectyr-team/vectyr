@@ -101,17 +101,10 @@ const HomeProof = () => {
 
             <div className="mt-12 sm:mt-16 columns-1 md:columns-2 lg:columns-3 gap-10">
               {rest.map((r) => {
-                const short = r.quote.length < 170;
                 return (
                   <figure key={r.id} className="break-inside-avoid mb-10 sm:mb-12 border-t border-hairline pt-6">
                     {r.headline && <div className="font-bold text-flame-deep mb-2">{r.headline}</div>}
-                    <blockquote
-                      className={
-                        short
-                          ? "font-headline font-semibold tracking-[-0.03em] text-[21px] sm:text-[24px] leading-[1.25]"
-                          : "text-[16px] leading-[1.65] text-coal"
-                      }
-                    >
+                    <blockquote className="text-[16px] leading-[1.65] text-coal">
                       “{r.quote}”
                     </blockquote>
                     <Person r={r} />
