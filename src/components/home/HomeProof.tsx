@@ -11,7 +11,7 @@ const initialsOf = (name: string) =>
 
 const Photo = ({ r, size, text = "text-sm" }: { r: Testimonial; size: string; text?: string }) =>
   r.avatar_url ? (
-    <img src={r.avatar_url} alt={r.name} loading="lazy" className={size + " rounded-full shrink-0 object-cover"} />
+    <img data-home-motion="photo" src={r.avatar_url} alt={r.name} loading="lazy" className={size + " rounded-full shrink-0 object-cover"} />
   ) : (
     <span
       className={size + " rounded-full shrink-0 grid place-items-center bg-coal text-mist font-semibold " + text}

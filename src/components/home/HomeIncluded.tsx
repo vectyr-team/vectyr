@@ -18,7 +18,10 @@ const HomeIncluded = () => (
       <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-10">
         {ITEMS.map((it) => (
           <div key={it.t}>
-            <dt className="text-xl font-bold leading-snug border-t-2 border-flame pt-4">{it.t}</dt>
+            <dt className="text-xl font-bold leading-snug">
+              <span data-home-motion="rule" aria-hidden="true" className="block h-[2px] bg-flame mb-4" />
+              {it.t}
+            </dt>
             <dd className="mt-2 text-coal">{it.d}</dd>
           </div>
         ))}

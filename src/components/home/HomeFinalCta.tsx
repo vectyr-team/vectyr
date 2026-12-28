@@ -8,6 +8,7 @@ const HomeFinalCta = () => (
   <section className="relative overflow-hidden bg-void">
     <Bg src={facets.url} wash="bg-gradient-to-r from-void via-void/80 to-void/40" />
     <img
+      data-home-motion="stripes"
       src={orangeStripes.url}
       alt=""
       aria-hidden="true"
@@ -33,6 +34,7 @@ const HomeFinalCta = () => (
       </div>
       <figure className="lg:col-span-5 flex lg:justify-end items-center gap-5">
         <img
+          data-home-motion="photo"
           src={steve.url}
           alt="Steve Reed in a Brand or Die cap"
           width={325}

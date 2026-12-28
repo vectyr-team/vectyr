@@ -11,15 +11,17 @@ import HomeBrandLayer from "@/components/home/HomeBrandLayer";
 import HomeProof from "@/components/home/HomeProof";
 import HomeFaq from "@/components/home/HomeFaq";
 import HomeFinalCta from "@/components/home/HomeFinalCta";
+import { useHomeGraphicMotion } from "@/hooks/use-home-graphic-motion";
 
 const Index = () => {
+  const graphicMotionRef = useHomeGraphicMotion();
   const { data: businessInfo } = useBusinessInfo();
   const pageMeta = usePageMeta("home");
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
-      <main className="home-2027 flex-1">
+      <main ref={graphicMotionRef} className="home-2027 flex-1">
         <SEOHead {...pageMeta} />
         <LocalBusinessJsonLd business={businessInfo} />
 

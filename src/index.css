@@ -202,6 +202,51 @@ strong, b {
 }
 
 /* ---------- Home page (2027) ---------- */
+/* One-time, transform-only accents. No hidden states or moving text wrappers. */
+@keyframes home-icon-nudge {
+  0% { transform: translateY(6px) rotate(-5deg); }
+  65% { transform: translateY(-2px) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes home-photo-settle {
+  from { transform: translateY(10px) scale(0.97); }
+  to { transform: none; }
+}
+@keyframes home-background-settle {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+@keyframes home-rule-settle {
+  from { transform: scaleX(0.88); }
+  to { transform: scaleX(1); }
+}
+@keyframes home-accent-settle {
+  from { transform: skewX(-14deg) scaleY(0.75); }
+  to { transform: skewX(-14deg) scaleY(1); }
+}
+@keyframes home-stripes-settle {
+  from { transform: translateX(16px); }
+  to { transform: none; }
+}
+.home-2027 .home-motion-played {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-iteration-count: 1;
+}
+.home-2027 [data-home-motion="icon"].home-motion-played { animation-name: home-icon-nudge; }
+.home-2027 [data-home-motion="photo"].home-motion-played { animation-name: home-photo-settle; }
+.home-2027 [data-home-motion="background"].home-motion-played {
+  animation-name: home-background-settle;
+  animation-duration: 1400ms;
+}
+.home-2027 [data-home-motion="rule"].home-motion-played {
+  animation-name: home-rule-settle;
+  transform-origin: left;
+}
+.home-2027 [data-home-motion="accent"].home-motion-played { animation-name: home-accent-settle; }
+.home-2027 [data-home-motion="stripes"].home-motion-played { animation-name: home-stripes-settle; }
+
 .home-2027 {
   font-size: 17px;
   line-height: 1.6;
@@ -301,6 +346,9 @@ strong, b {
   transform: rotate(45deg);
 }
 @media (prefers-reduced-motion: reduce) {
+  .home-2027 .home-motion-played {
+    animation: none;
+  }
   .home-settle {
     animation: none;
   }

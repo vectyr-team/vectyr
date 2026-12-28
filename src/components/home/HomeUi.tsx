@@ -106,7 +106,7 @@ export const Bg = ({
   wash?: string;
 }) => (
   <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src={src} alt="" className={"w-full h-full object-cover " + className} />
+    <img data-home-motion="background" src={src} alt="" className={"w-full h-full object-cover " + className} />
     <div className={"absolute inset-0 " + wash} />
   </div>
 );

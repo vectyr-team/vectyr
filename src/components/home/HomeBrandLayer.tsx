@@ -50,7 +50,7 @@ const HomeBrandLayer = () => (
         {BUILDS.map((b) => (
           <li key={b.n} className="rounded-[10px] bg-coal/70 backdrop-blur-sm p-6 lg:p-7">
             <div className="flex items-center gap-3 font-bold text-lg leading-snug text-paper">
-              <span aria-hidden="true" className="home-skew shrink-0 inline-block w-[6px] h-[18px] bg-flame" />
+              <span data-home-motion="accent" aria-hidden="true" className="home-skew shrink-0 inline-block w-[6px] h-[18px] bg-flame" />
               {b.n}
             </div>
             <div className="mt-4 font-headline font-extrabold tracking-[-0.03em] text-[44px] leading-none tabular-nums text-paper">
