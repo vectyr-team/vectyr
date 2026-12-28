@@ -5,6 +5,7 @@ import SEOHead from "@/components/SEOHead";
 import { usePageMeta } from "@/hooks/use-seo-data";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
+import { mergePlanParams } from "@/lib/call-embed";
 
 const Demo = () => {
   const pageMeta = usePageMeta("call");
@@ -30,6 +31,11 @@ const Demo = () => {
           frame.style.width = "100%";
           frame.style.maxWidth = "100%";
           if (!frame.title) frame.title = "Discovery Call";
+          const src = frame.getAttribute("src");
+          if (src) {
+            const merged = mergePlanParams(src, window.location.search);
+            if (merged !== src) frame.setAttribute("src", merged);
+          }
         });
         container.replaceChildren(template.content.cloneNode(true));
         const appendScript = (source: HTMLScriptElement) => {
