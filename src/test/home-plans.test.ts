@@ -21,6 +21,9 @@ describe("home plan builder", () => {
       expect(screen.getByRole("checkbox", { name: /Meta Ad Lead Gen/ })).toBeChecked();
       expect(screen.getByRole("button", { name: "In your plan" })).toHaveAttribute("aria-pressed", "true");
       expect(screen.getByRole("link", { name: "Book a call about this plan" })).toHaveAttribute("href", buildCallUrl(["meta"]));
+      expect(screen.queryByText("Commitment")).not.toBeInTheDocument();
+      expect(screen.queryByText("Ad spend")).not.toBeInTheDocument();
+      expect(screen.queryByText("Always included")).not.toBeInTheDocument();
       fireEvent.click(screen.getByRole("checkbox", { name: /Meta Ad Lead Gen/ }));
       expect(screen.getAllByRole("button", { name: "Add to my plan" })).toHaveLength(3);
       expect(screen.getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://vectyr.com/call");

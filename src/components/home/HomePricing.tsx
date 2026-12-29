@@ -64,7 +64,7 @@ const Plans = ({ picked, toggle }: PickProps) => (
 );
 
 const Builder = ({ picked, toggle }: PickProps) => {
-  const { chosen, list, off, total, term, next } = planSummary(picked);
+  const { chosen, list, off, total, next } = planSummary(picked);
   return (
     <div id="build" className="mt-14 sm:mt-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       <div className="lg:col-span-5">
@@ -119,26 +119,6 @@ const Builder = ({ picked, toggle }: PickProps) => {
           )}
         </div>
         {off > 0 && <div className="mt-1 text-coal">{next}</div>}
-        <dl className="mt-8 space-y-3 text-[15px] border-t border-hairline pt-6">
-          {term && (
-            <div className="flex justify-between gap-6">
-              <dt className="text-iron">Commitment</dt>
-              <dd className="text-right text-void">{term}</dd>
-            </div>
-          )}
-          {picked.includes("meta") && (
-            <div className="flex justify-between gap-6">
-              <dt className="text-iron">Ad spend</dt>
-              <dd className="text-right text-void">Paid by you, directly to Meta</dd>
-            </div>
-          )}
-          {chosen.length > 0 && (
-            <div className="flex justify-between gap-6">
-              <dt className="text-iron">Always included</dt>
-              <dd className="text-right text-void">HighLevel account and reporting</dd>
-            </div>
-          )}
-        </dl>
         <Cta href={buildCallUrl(picked)} className="mt-10 w-full sm:w-auto">
           {chosen.length ? "Book a call about this plan" : "Book a discovery call"}
         </Cta>
