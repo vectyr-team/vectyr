@@ -180,7 +180,7 @@ const HomeLogoRow = () => {
     return shuffled;
   });
   return (
-  <div role="region" aria-label="Brands we've worked with" className="flex flex-col gap-8">
+  <div role="region" aria-label="Brands we've worked with" className="flex flex-col gap-12 mt-4">
     <LogoStrip logos={logos.slice(0, 24)} />
     <LogoStrip logos={logos.slice(24)} direction={1} />
   </div>
