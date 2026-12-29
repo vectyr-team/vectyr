@@ -32,14 +32,14 @@ const STATS = [
   ["Cost per lead", "$18"],
 ];
 
-const label = "font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-mist/60";
+const label = "font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate";
 
 // One flat product surface per visual: rows and hairlines inside, never cards.
 const Panel = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <div
     aria-hidden="true"
     data-home-motion="block"
-    className={"rounded-[10px] border border-paper/[0.14] bg-paper/[0.05] overflow-hidden select-none " + className}
+    className={"rounded-[10px] border border-hairline bg-paper shadow-[0_20px_48px_-24px_hsl(var(--void)/0.35)] overflow-hidden select-none " + className}
   >
     {children}
   </div>
@@ -47,27 +47,27 @@ const Panel = ({ children, className = "" }: { children: ReactNode; className?: 
 
 const AccountVisual = () => (
   <Panel className="grid sm:grid-cols-[minmax(0,1fr)_216px]">
-    <div className="grid grid-cols-3 divide-x divide-paper/10">
+    <div className="grid grid-cols-3 divide-x divide-hairline">
       {PIPELINE.map((col) => (
         <div key={col.stage} className="min-w-0">
-          <div className={"flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-paper/10 " + label}>
+          <div className={"flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-hairline " + label}>
             <span className="truncate">{col.stage}</span>
-            <span className="text-mist/40">{col.leads.length}</span>
+            <span className="text-slate">{col.leads.length}</span>
           </div>
-          <ul className="divide-y divide-paper/10">
+          <ul className="divide-y divide-hairline">
             {col.leads.map(([name, job]) => (
               <li key={name} className="px-3 sm:px-4 py-3">
-                <div className="text-[13px] sm:text-[14px] font-semibold leading-tight text-paper">{name}</div>
-                <div className="mt-1 text-[12px] sm:text-[13px] leading-tight text-mist/60">{job}</div>
+                <div className="text-[13px] sm:text-[14px] font-semibold leading-tight text-void">{name}</div>
+                <div className="mt-1 text-[12px] sm:text-[13px] leading-tight text-slate">{job}</div>
               </li>
             ))}
           </ul>
         </div>
       ))}
     </div>
-    <div className="border-t sm:border-t-0 sm:border-l border-paper/10">
-      <div className={"px-4 py-3 border-b border-paper/10 " + label}>This week</div>
-      <ul className="divide-y divide-paper/10">
+    <div className="border-t sm:border-t-0 sm:border-l border-hairline">
+      <div className={"px-4 py-3 border-b border-hairline " + label}>This week</div>
+      <ul className="divide-y divide-hairline">
         {WEEK.map((d) => (
           <li key={d.day} className="flex items-center gap-3 px-4 h-[42px]">
             <span className={"w-8 flex-none " + label}>{d.day}</span>
@@ -79,7 +79,7 @@ const AccountVisual = () => (
                 {d.slot}
               </span>
             ) : (
-              <span className="text-[12px] text-mist/35">Open</span>
+              <span className="text-[12px] text-slate">Open</span>
             )}
           </li>
         ))}
@@ -95,10 +95,10 @@ const ReportVisual = () => {
       <div className={label}>Sample monthly report</div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="flex items-baseline gap-3">
-          <span className="font-headline font-bold tracking-[-0.03em] text-[64px] sm:text-[80px] leading-[0.9] tabular-nums text-paper">
+          <span className="font-headline font-bold tracking-[-0.03em] text-[64px] sm:text-[80px] leading-[0.9] tabular-nums text-void">
             38
           </span>
-          <span className="text-lg sm:text-xl font-semibold text-paper">booked calls</span>
+          <span className="text-lg sm:text-xl font-semibold text-void">booked calls</span>
         </div>
         <div className="flex items-center gap-1.5 text-[14px] font-semibold text-success">
           <svg viewBox="0 0 12 12" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -107,13 +107,13 @@ const ReportVisual = () => {
           +24% vs last month
         </div>
       </div>
-      <svg data-home-motion="chart" viewBox="0 0 600 150" className="mt-6 block w-full h-auto border-b border-paper/15">
+      <svg data-home-motion="chart" viewBox="0 0 600 150" className="mt-6 block w-full h-auto border-b border-hairline">
         {BARS.map((v, i) => {
           const h = Math.round((v / max) * 140);
           return (
             <rect
               key={i}
-              className={"home-bar " + (i === BARS.length - 1 ? "fill-flame" : "fill-paper/20")}
+              className={"home-bar " + (i === BARS.length - 1 ? "fill-flame" : "fill-hairline")}
               style={{ "--i": i } as CSSProperties}
               x={i * 100 + 14}
               y={150 - h}
@@ -129,11 +129,11 @@ const ReportVisual = () => {
           <span key={i}>W{i + 1}</span>
         ))}
       </div>
-      <div className="mt-5 grid grid-cols-3 divide-x divide-paper/10 border-t border-paper/10 pt-4">
+      <div className="mt-5 grid grid-cols-3 divide-x divide-hairline border-t border-hairline pt-4">
         {STATS.map(([k, v], i) => (
           <div key={k} className={i === 0 ? "pr-3" : "px-3 sm:px-5"}>
-            <div className="text-[12px] sm:text-[13px] leading-tight text-mist/60">{k}</div>
-            <div className="mt-1 text-[18px] sm:text-[20px] font-semibold leading-tight tabular-nums text-paper">{v}</div>
+            <div className="text-[12px] sm:text-[13px] leading-tight text-slate">{k}</div>
+            <div className="mt-1 text-[18px] sm:text-[20px] font-semibold leading-tight tabular-nums text-void">{v}</div>
           </div>
         ))}
       </div>
@@ -144,9 +144,9 @@ const ReportVisual = () => {
 const VISUALS = [<AccountVisual key="account" />, <ReportVisual key="report" />];
 
 const HomeIncluded = () => (
-  <section className="relative bg-void text-paper overflow-hidden">
+  <section className="relative bg-frost text-void overflow-hidden">
     <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24">
-      <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] text-paper max-w-[640px]">
+      <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] text-void max-w-[640px]">
         Every active retainer comes with this.
       </h2>
       <div className="mt-12 sm:mt-16 space-y-14 sm:space-y-20">
@@ -155,8 +155,8 @@ const HomeIncluded = () => (
           return (
             <div key={it.t} className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               <div className={"lg:col-span-5 " + (flip ? "lg:order-2" : "")}>
-                <h3 className="font-headline tracking-[-0.02em] text-[26px] sm:text-[32px] text-paper">{it.t}</h3>
-                <p className="mt-3 text-lg text-mist/85 max-w-[480px]">{it.d}</p>
+                <h3 className="font-headline tracking-[-0.02em] text-[26px] sm:text-[32px] text-void">{it.t}</h3>
+                <p className="mt-3 text-lg text-coal max-w-[480px]">{it.d}</p>
               </div>
               <div className={"lg:col-span-7 min-w-0 " + (flip ? "lg:order-1" : "")}>{VISUALS[index]}</div>
             </div>
