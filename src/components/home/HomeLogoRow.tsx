@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import vital from "@/assets/logos/vital.png.asset.json";
 import tillson from "@/assets/logos/tillson.png.asset.json";
 import rxrehab from "@/assets/logos/rxrehab.png.asset.json";
@@ -170,10 +170,20 @@ const LogoStrip = ({ logos, direction = -1 }: { logos: typeof LOGOS; direction?:
     </div>
   );
 };
-const HomeLogoRow = () => (
+const HomeLogoRow = () => {
+  const [logos] = useState(() => {
+    const shuffled = [...LOGOS];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  });
+  return (
   <div role="region" aria-label="Brands we've worked with" className="flex flex-col gap-8">
-    <LogoStrip logos={LOGOS.slice(0, 24)} />
-    <LogoStrip logos={LOGOS.slice(24)} direction={1} />
+    <LogoStrip logos={logos.slice(0, 24)} />
+    <LogoStrip logos={logos.slice(24)} direction={1} />
   </div>
-);
+  );
+};
 export default HomeLogoRow;

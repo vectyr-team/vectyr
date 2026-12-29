@@ -15,19 +15,18 @@ function setup(reduced = false) {
     disconnect() {}
   });
   const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
-  render(<HomeLogoRow />);
+  const view = render(<HomeLogoRow />);
   const row = screen.getByRole("region", { name: "Brands we've worked with" }).querySelectorAll<HTMLDivElement>(".home-logo-scroll")[0];
   Object.defineProperty(row, "scrollWidth", { value: 20000 });
   Object.defineProperty(row, "clientWidth", { value: 1280 });
-  return { row, frame };
+  return { row, frame, view };
 }
 describe("brand logo row", () => {
-  it("shows 48 ordered, noninteractive logos with actual size attributes and a hidden duplicate", () => {
+  it("shows all 48 noninteractive logos with actual size attributes and matching hidden duplicates", () => {
     const { row } = setup();
     const logos = screen.getAllByRole("img");
     expect(logos).toHaveLength(48);
-    expect(logos[0]).toHaveAttribute("alt", "Vital Wealth and Retirement logo");
-    expect(logos[47]).toHaveAttribute("alt", "Wicked Racks logo");
+    expect(new Set(logos.map(logo => logo.getAttribute("alt"))).size).toBe(48);
     for (const logo of logos) {
       const width = logo.getAttribute("alt") === "I Am Zambia logo" ? "584" : logo.getAttribute("alt") === "Powerit logo" ? "526" : "600";
       expect(logo).toHaveAttribute("width", width);
@@ -40,7 +39,24 @@ describe("brand logo row", () => {
     for (const strip of region.querySelectorAll(".home-logo-scroll")) {
       expect(strip.querySelector('.home-logo-set:not([aria-hidden])')?.querySelectorAll("img")).toHaveLength(24);
       expect(strip.querySelector('[aria-hidden="true"]')?.querySelectorAll("img")).toHaveLength(24);
+      const order = (selector: string) => Array.from(strip.querySelectorAll(`${selector} img`)).map(img => img.getAttribute("alt"));
+      expect(order('[aria-hidden="true"]')).toEqual(order('.home-logo-set:not([aria-hidden])'));
     }
+  });
+  it("shuffles on a new mount but keeps the order stable on rerenders", () => {
+    const random = vi.spyOn(Math, "random").mockReturnValue(0);
+    const { view } = setup();
+    const order = () => screen.getAllByRole("img").map(img => img.getAttribute("alt"));
+    const first = order();
+    const calls = random.mock.calls.length;
+    view.rerender(<HomeLogoRow />);
+    expect(order()).toEqual(first);
+    expect(random).toHaveBeenCalledTimes(calls);
+    view.unmount();
+    random.mockReturnValue(0.999);
+    render(<HomeLogoRow />);
+    expect(order()).not.toEqual(first);
+    expect([...order()].sort()).toEqual([...first].sort());
   });
   it("moves right and keeps moving during hover, pointer, touch and wheel input", () => {
     const { row, frame } = setup();
