@@ -336,20 +336,20 @@ strong, b {
 .home-hero-visual.in-view .home-hero-booking-rise {
   animation-delay: 180ms;
 }
-@keyframes home-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
 .home-marquee {
   display: flex;
   width: max-content;
-  animation: home-marquee 28s linear infinite;
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  flex-wrap: nowrap;
 }
-.home-marquee.paused {
-  animation-play-state: paused;
+.home-marquee-wrapper {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.home-marquee-wrapper::-webkit-scrollbar {
+  display: none;
 }
 .home-marquee-edge.left-0 {
   background: linear-gradient(to right, hsl(var(--paper)), transparent);
@@ -382,20 +382,7 @@ strong, b {
   .home-hero-visual.in-view :is(.home-hero-rise, .home-hero-booking-rise) {
     animation: none;
   }
-  .home-marquee {
-    animation: none;
-    width: auto;
-    flex-wrap: nowrap;
-  }
   .home-marquee [aria-hidden] {
-    display: none;
-  }
-  .home-marquee-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .home-marquee-wrapper::-webkit-scrollbar {
     display: none;
   }
   .home-marquee-edge {
