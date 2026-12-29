@@ -1,7 +1,34 @@
 import { describe, it, expect } from "vitest";
+import { createElement } from "react";
+import { fireEvent, render, screen, cleanup } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import HomePricing from "@/components/home/HomePricing";
 import { BRAND_OPTIONS, PLANS, brandLabel, buildCallUrl, planSummary } from "@/lib/home-plans";
 
 describe("home plan builder", () => {
+  it("starts empty and keeps card and checkbox selections synchronized", () => {
+    render(createElement(MemoryRouter, null, createElement(HomePricing)));
+    try {
+      expect(screen.getAllByRole("button", { name: "Add to my plan" })).toHaveLength(3);
+      screen.getAllByRole("checkbox").forEach((checkbox) => expect(checkbox).not.toBeChecked());
+      expect(screen.getByText("Pick plans to see your monthly price.")).toBeInTheDocument();
+      expect(screen.getByText("0")).toBeInTheDocument();
+      expect(screen.queryByText("Commitment")).not.toBeInTheDocument();
+      expect(screen.queryByText("Ad spend")).not.toBeInTheDocument();
+      expect(screen.queryByText("Always included")).not.toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://vectyr.com/call");
+      fireEvent.click(screen.getAllByRole("button", { name: "Add to my plan" })[1]);
+      expect(screen.getByRole("checkbox", { name: /Meta Ad Lead Gen/ })).toBeChecked();
+      expect(screen.getByRole("button", { name: "In your plan" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("link", { name: "Book a call about this plan" })).toHaveAttribute("href", buildCallUrl(["meta"]));
+      fireEvent.click(screen.getByRole("checkbox", { name: /Meta Ad Lead Gen/ }));
+      expect(screen.getAllByRole("button", { name: "Add to my plan" })).toHaveLength(3);
+      expect(screen.getByRole("link", { name: "Book a discovery call" })).toHaveAttribute("href", "https://vectyr.com/call");
+    } finally {
+      cleanup();
+    }
+  });
+
   it("charges the listed monthly prices", () => {
     const price = (id: string) => PLANS.find((p) => p.id === id)?.price;
     expect(price("seo")).toBe(995);

@@ -148,7 +148,7 @@ const Builder = ({ picked, toggle }: PickProps) => {
 };
 
 const HomePricing = () => {
-  const [picked, setPicked] = useState<PlanId[]>(["meta"]);
+  const [picked, setPicked] = useState<PlanId[]>([]);
   const toggle = (id: PlanId) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
     <section id="plans" className="relative overflow-hidden bg-mist text-void scroll-mt-16 lg:scroll-mt-[68px]">
