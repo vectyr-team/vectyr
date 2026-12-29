@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogPortal, DialogOverlay, DialogTitle, DialogClose } from "@/components/ui/dialog";
+import HomeLogoRow from "./HomeLogoRow";
 import vital from "@/assets/gallery/vital.jpg.asset.json";
 import tillson from "@/assets/gallery/tillson.jpg.asset.json";
 import rxrehab from "@/assets/gallery/rxrehab.jpg.asset.json";
@@ -172,6 +173,7 @@ const HomeGallery = () => {
         <div aria-hidden className="home-gallery-edge home-gallery-edge-left" />
         <div aria-hidden className="home-gallery-edge home-gallery-edge-right" />
       </div>
+      <HomeLogoRow />
       <Dialog open={open} onOpenChange={value => { if (!value) setActive(null); }}>
         <DialogPortal>
           <DialogOverlay className="!animate-none bg-void/90" />

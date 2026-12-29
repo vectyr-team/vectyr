@@ -1,0 +1,67 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import HomeLogoRow from "@/components/home/HomeLogoRow";
+
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+function setup(reduced = false) {
+  vi.useFakeTimers();
+  vi.spyOn(window, "matchMedia").mockImplementation(query => ({
+    matches: query.includes("reduced-motion") ? reduced : true,
+    media: query, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  } as unknown as MediaQueryList));
+  vi.stubGlobal("IntersectionObserver", class {
+    constructor(private callback: IntersectionObserverCallback) {}
+    observe(target: Element) { this.callback([{ isIntersecting: true, target } as IntersectionObserverEntry], this as unknown as IntersectionObserver); }
+    disconnect() {}
+  });
+  const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
+  render(<HomeLogoRow />);
+  const row = screen.getByRole("region", { name: "Brands we've worked with" });
+  Object.defineProperty(row, "scrollWidth", { value: 20000 });
+  Object.defineProperty(row, "clientWidth", { value: 1280 });
+  return { row, frame };
+}
+describe("brand logo row", () => {
+  it("shows 48 ordered, noninteractive logos with actual size attributes and a hidden duplicate", () => {
+    const { row } = setup();
+    const logos = screen.getAllByRole("img");
+    expect(logos).toHaveLength(48);
+    expect(logos[0]).toHaveAttribute("alt", "Vital Wealth and Retirement logo");
+    expect(logos[47]).toHaveAttribute("alt", "Wicked Racks logo");
+    for (const logo of logos) {
+      expect(logo).toHaveAttribute("width", logo.getAttribute("alt") === "I Am Zambia logo" ? "584" : "600");
+      expect(Number(logo.getAttribute("height"))).toBeGreaterThan(0);
+      expect(logo).not.toHaveAttribute("tabindex");
+      expect(logo.closest("a,button")).toBeNull();
+    }
+    expect(row.querySelector('[aria-hidden="true"]')?.querySelectorAll("img")).toHaveLength(48);
+  });
+  it("moves right and wraps, pauses on hover and touch, and resumes after interaction", () => {
+    const { row, frame } = setup();
+    const tick = frame.mock.calls.at(-1)![0];
+    tick(1000); tick(2000);
+    expect(row.scrollLeft).toBe(9970);
+    fireEvent.mouseEnter(row);
+    frame.mockClear();
+    vi.advanceTimersByTime(2000);
+    expect(frame).not.toHaveBeenCalled();
+    fireEvent.mouseLeave(row);
+    vi.advanceTimersByTime(1500);
+    expect(frame).toHaveBeenCalledTimes(1);
+    fireEvent.touchStart(row);
+    frame.mockClear();
+    vi.advanceTimersByTime(2000);
+    expect(frame).not.toHaveBeenCalled();
+    fireEvent.touchEnd(window, { touches: [] });
+    vi.advanceTimersByTime(1500);
+    expect(frame).toHaveBeenCalledTimes(1);
+  });
+  it("does not auto-scroll with reduced motion", () => {
+    const { row, frame } = setup(true);
+    vi.advanceTimersByTime(3000);
+    expect(frame).not.toHaveBeenCalled();
+    row.scrollLeft = 120;
+    fireEvent.scroll(row);
+    expect(row.scrollLeft).toBe(120);
+  });
+});
