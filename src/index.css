@@ -256,24 +256,15 @@ strong, b {
   animation-duration: 900ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* Retainer perks visuals: bars grow once, one booked slot pulses once. */
+/* Retainer perks visuals: bars grow once. */
 .home-bar { transform-box: fill-box; transform-origin: bottom; }
 @keyframes home-bar-grow {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
-@keyframes home-slot-pulse {
-  0%, 100% { transform: scale(1); }
-  45% { transform: scale(1.08); }
-}
 .home-2027 [data-home-motion="chart"].home-motion-played .home-bar {
   animation: home-bar-grow 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(var(--i) * 70ms);
-}
-.home-2027 [data-home-motion="pulse"].home-motion-played {
-  animation-name: home-slot-pulse;
-  animation-duration: 1100ms;
-  animation-delay: 600ms;
 }
 @media (prefers-reduced-motion: reduce) {
   .home-2027 [data-home-motion="chart"].home-motion-played .home-bar { animation: none; }

@@ -1,30 +1,17 @@
 import type { CSSProperties, ReactNode } from "react";
 import highlevelLogo from "@/assets/highlevel-logo.png";
+import highlevelReputation from "@/assets/highlevel-reputation.jpg";
 import { Ghost } from "./HomeUi";
 
 const ITEMS = [
   {
     t: "The most powerful CRM, included.",
-    d: "Every retainer comes with your own HighLevel account, the most powerful CRM out there. Your lead pipeline, booking calendar and follow-ups live in one place, and you get full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
+    d: "Every retainer comes with your own HighLevel account, the most powerful CRM out there. Your lead pipeline, booking calendar, follow-ups and review requests live in one place, and you get full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
   },
   {
     t: "Reports you can read in a minute",
     d: "Monthly analytics on the SEO and website plans, and weekly performance reports on Meta Ad Lead Gen.",
   },
-];
-
-const PIPELINE = [
-  { stage: "New lead", leads: [["Maria G.", "AC tune-up"], ["Tom B.", "Drain repair"]] },
-  { stage: "Contacted", leads: [["Lena P.", "Bath remodel"]] },
-  { stage: "Booked", leads: [["Dave R.", "Roof estimate"], ["Sam K.", "Panel upgrade"]] },
-];
-
-const WEEK = [
-  { day: "Mon", slot: "10:30 AC tune-up" },
-  { day: "Tue" },
-  { day: "Wed", slot: "2:00 Panel upgrade" },
-  { day: "Thu", slot: "9:00 Roof estimate", pulse: true },
-  { day: "Fri" },
 ];
 
 const BARS = [21, 25, 23, 30, 32, 38];
@@ -69,46 +56,17 @@ const AccountVisual = () => (
         className="block h-5 sm:h-6 w-auto"
       />
     </div>
-    <div aria-hidden="true" className="grid sm:grid-cols-[minmax(0,1fr)_216px]">
-    <div className="grid grid-cols-3 divide-x divide-hairline">
-      {PIPELINE.map((col) => (
-        <div key={col.stage} className="min-w-0">
-          <div className={"flex items-center justify-between gap-2 px-3 sm:px-4 py-3.5 sm:py-4 border-b border-hairline " + label}>
-            <span className="truncate">{col.stage}</span>
-            <span className="text-slate">{col.leads.length}</span>
-          </div>
-          <ul className="divide-y divide-hairline">
-            {col.leads.map(([name, job]) => (
-              <li key={name} className="px-3 sm:px-4 py-4 sm:py-5">
-                <div className="text-[13px] sm:text-[14px] font-semibold leading-tight text-void">{name}</div>
-                <div className="mt-1 text-[12px] sm:text-[13px] leading-tight text-slate">{job}</div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-    <div className="border-t sm:border-t-0 sm:border-l border-hairline">
-      <div className={"px-4 py-3.5 sm:py-4 border-b border-hairline " + label}>This week</div>
-      <ul className="divide-y divide-hairline">
-        {WEEK.map((d) => (
-          <li key={d.day} className="flex items-center gap-3 px-4 h-[46px] sm:h-[62px]">
-            <span className={"w-8 flex-none " + label}>{d.day}</span>
-            {d.slot ? (
-              <span
-                data-home-motion={d.pulse ? "pulse" : undefined}
-                className="rounded-[4px] bg-flame px-2 py-1 text-[12px] font-semibold leading-none text-void whitespace-nowrap"
-              >
-                {d.slot}
-              </span>
-            ) : (
-              <span className="text-[12px] text-slate">Open</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-    </div>
+    {/* Real HighLevel screenshot, untouched: it fades out on its own, so it sits flush in the panel. */}
+    <img
+      src={highlevelReputation}
+      alt="HighLevel's reputation management dashboard showing review requests, reviews received and sentiment"
+      width={1320}
+      height={889}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className="block w-full h-auto object-contain"
+    />
   </Panel>
 );
 
