@@ -173,12 +173,12 @@ const About = () => {
         {/* How we work */}
         <section className="bg-paper text-void">
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-            <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
-              <div className="flex flex-col justify-center pb-4 md:pb-0 md:pr-8">
-                <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-void text-[36px] sm:text-[52px] text-balance">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+              <div className="flex flex-col justify-center pb-4 md:pb-0 lg:pr-4">
+                <h2 className="font-headline tracking-[-0.03em] !leading-[1.04] text-void text-[36px] sm:text-[44px] xl:text-[48px] text-balance">
                   Lines we don't cross for revenue.
                 </h2>
-                <p className="mt-5 text-[17px] sm:text-lg text-coal max-w-[520px]">
+                <p className="mt-4 text-[16px] sm:text-[17px] leading-relaxed text-coal">
                   Every agency has values. Most of them are decorative. These are the ones that have actually cost us
                   money, and we'd do it the same way again.
                 </p>
@@ -189,12 +189,12 @@ const About = () => {
                   key={item.title}
                   data-home-motion="block"
                   style={{ animationDelay: `${index * 70}ms` }}
-                  className="rounded-[10px] bg-frost border border-hairline p-7 sm:p-9 flex flex-col"
+                  className="rounded-[10px] bg-frost border border-hairline p-6 sm:p-7 flex flex-col"
                 >
-                  <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[22px] sm:text-[25px] text-void text-balance">
+                  <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[21px] sm:text-[23px] text-void text-balance">
                     {item.title}
                   </h3>
-                  <p className="mt-3.5 text-[15.5px] sm:text-[16px] leading-relaxed text-coal">
+                  <p className="mt-3 text-[15px] sm:text-[15.5px] leading-relaxed text-coal">
                     {item.body}
                   </p>
                 </div>
