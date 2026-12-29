@@ -173,23 +173,26 @@ const About = () => {
         {/* How we work */}
         <section className="bg-paper text-void">
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-              <div className="flex flex-col justify-center pb-4 md:pb-0 lg:pr-4">
-                <h2 className="font-headline tracking-[-0.03em] !leading-[1.04] text-void text-[36px] sm:text-[44px] xl:text-[48px] text-balance">
-                  Lines we don't cross for revenue.
-                </h2>
-                <p className="mt-4 text-[16px] sm:text-[17px] leading-relaxed text-coal">
-                  Every agency has values. Most of them are decorative. These are the ones that have actually cost us
-                  money, and we'd do it the same way again.
-                </p>
-              </div>
+            <div className="max-w-[680px]">
+              <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-void text-[36px] sm:text-[52px] text-balance">
+                Lines we don't cross for revenue.
+              </h2>
+              <p className="mt-5 text-[17px] sm:text-lg text-coal">
+                Every agency has values. Most of them are decorative. These are the ones that have actually cost us
+                money, and we'd do it the same way again.
+              </p>
+            </div>
 
+            <div className="mt-12 sm:mt-14 grid md:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6">
               {PRINCIPLES.map((item, index) => (
                 <div
                   key={item.title}
                   data-home-motion="block"
                   style={{ animationDelay: `${index * 70}ms` }}
-                  className="rounded-[10px] bg-frost border border-hairline p-6 sm:p-7 flex flex-col"
+                  className={
+                    "rounded-[10px] bg-frost border border-hairline p-6 sm:p-7 flex flex-col " +
+                    (index < 3 ? "lg:col-span-2" : "lg:col-span-3")
+                  }
                 >
                   <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[21px] sm:text-[23px] text-void text-balance">
                     {item.title}
