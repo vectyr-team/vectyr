@@ -173,53 +173,33 @@ const About = () => {
         {/* How we work */}
         <section className="bg-paper text-void">
           <div className="max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-            <div className="max-w-[680px]">
-              <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-void text-[36px] sm:text-[52px] text-balance">
-                Lines we don't cross for revenue.
-              </h2>
-              <p className="mt-5 text-[17px] sm:text-lg text-coal">
-                Every agency has values. Most of them are decorative. These are the ones that have actually cost us
-                money, and we'd do it the same way again.
-              </p>
-            </div>
+            <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
+              <div className="flex flex-col justify-center pb-4 md:pb-0 md:pr-8">
+                <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-void text-[36px] sm:text-[52px] text-balance">
+                  Lines we don't cross for revenue.
+                </h2>
+                <p className="mt-5 text-[17px] sm:text-lg text-coal max-w-[520px]">
+                  Every agency has values. Most of them are decorative. These are the ones that have actually cost us
+                  money, and we'd do it the same way again.
+                </p>
+              </div>
 
-            <ul className="mt-12 sm:mt-14 grid md:grid-cols-2 gap-5 lg:gap-6">
-              {PRINCIPLES.map((item, index) => {
-                const isClosing = index === PRINCIPLES.length - 1;
-                return (
-                  <li
-                    key={item.title}
-                    data-home-motion="block"
-                    style={{ animationDelay: `${index * 70}ms` }}
-                    className={
-                      "rounded-[10px] bg-frost border border-hairline p-7 sm:p-9 " +
-                      (isClosing
-                        ? "md:col-span-2 grid md:grid-cols-12 gap-4 md:gap-10 md:items-center"
-                        : "flex flex-col")
-                    }
-                  >
-                    <div className={"flex items-start gap-3.5" + (isClosing ? " md:col-span-5" : "")}>
-                      <span
-                        data-home-motion="accent"
-                        aria-hidden="true"
-                        className="home-skew shrink-0 inline-block w-[6px] h-[20px] bg-flame mt-1"
-                      />
-                      <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[22px] sm:text-[25px] text-void text-balance">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p
-                      className={
-                        "text-[15.5px] sm:text-[16px] leading-relaxed text-coal " +
-                        (isClosing ? "md:col-span-7 pl-[20px] md:pl-0" : "mt-4 pl-[20px]")
-                      }
-                    >
-                      {item.body}
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
+              {PRINCIPLES.map((item, index) => (
+                <div
+                  key={item.title}
+                  data-home-motion="block"
+                  style={{ animationDelay: `${index * 70}ms` }}
+                  className="rounded-[10px] bg-frost border border-hairline p-7 sm:p-9 flex flex-col"
+                >
+                  <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[22px] sm:text-[25px] text-void text-balance">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3.5 text-[15.5px] sm:text-[16px] leading-relaxed text-coal">
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
