@@ -105,17 +105,11 @@ const HomeLogoRow = () => {
     const el = rowRef.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     let visible = !("IntersectionObserver" in window);
-    let hovered = fine.matches && el.matches(":hover");
-    let pressed = false;
-    let touching = false;
     let disposed = false;
     let position = el.scrollLeft;
     let frame = 0;
     let previous = 0;
-    let resumeAt = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
     const wrap = (value: number) => {
       const half = el.scrollWidth / 2;
       return half > el.clientWidth ? ((value % half) + half) % half : value;
@@ -128,61 +122,40 @@ const HomeLogoRow = () => {
       frame = requestAnimationFrame(tick);
     };
     const sync = () => {
-      stop(); clearTimeout(timer);
-      if (disposed || reduced.matches || !visible || document.hidden || hovered || pressed || touching) return;
-      const remaining = resumeAt - performance.now();
-      if (remaining > 0) { timer = setTimeout(sync, remaining); return; }
+      stop();
+      if (disposed || reduced.matches || !visible || document.hidden) return;
       position = wrap(el.scrollLeft);
       frame = requestAnimationFrame(tick);
-    };
-    const pause = () => { resumeAt = performance.now() + 1500; sync(); };
-    const enter = () => { if (fine.matches) { hovered = true; pause(); } };
-    const leave = () => { hovered = false; pause(); };
-    const down = () => { pressed = true; pause(); };
-    const up = () => { if (pressed) { pressed = false; pause(); } };
-    const touchStart = () => { touching = true; pause(); };
-    const touchEnd = (event: TouchEvent) => { if (touching) { touching = event.touches.length > 0; pause(); } };
-    const scroll = () => {
-      if (reduced.matches) return;
-      const half = el.scrollWidth / 2;
-      if (half > el.clientWidth && (el.scrollLeft < 0 || el.scrollLeft >= half)) el.scrollLeft = wrap(el.scrollLeft);
-      else if (half > el.clientWidth && el.scrollLeft === 0 && (pressed || touching)) el.scrollLeft = half - 1;
-      if (pressed || touching || performance.now() < resumeAt) { position = el.scrollLeft; pause(); }
     };
     const change = () => { if (reduced.matches) el.scrollLeft = position = 0; sync(); };
     const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }) : undefined;
     observer?.observe(el);
-    el.addEventListener("mouseenter", enter);
-    el.addEventListener("mouseleave", leave);
-    el.addEventListener("pointerdown", down, { passive: true });
-    el.addEventListener("touchstart", touchStart, { passive: true });
-    el.addEventListener("wheel", pause, { passive: true });
-    el.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("pointerup", up);
-    window.addEventListener("pointercancel", up);
-    window.addEventListener("touchend", touchEnd, { passive: true });
-    window.addEventListener("touchcancel", touchEnd, { passive: true });
     document.addEventListener("visibilitychange", sync);
     reduced.addEventListener("change", change);
     sync();
     return () => {
-      disposed = true; stop(); clearTimeout(timer); observer?.disconnect();
-      el.removeEventListener("mouseenter", enter);
-      el.removeEventListener("mouseleave", leave);
-      el.removeEventListener("pointerdown", down);
-      el.removeEventListener("touchstart", touchStart);
-      el.removeEventListener("wheel", pause);
-      el.removeEventListener("scroll", scroll);
-      window.removeEventListener("pointerup", up);
-      window.removeEventListener("pointercancel", up);
-      window.removeEventListener("touchend", touchEnd);
-      window.removeEventListener("touchcancel", touchEnd);
+      disposed = true; stop(); observer?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       reduced.removeEventListener("change", change);
     };
   }, []);
   return (
     <div className="relative">
+      <style>{`
+        .home-logo-scroll { overflow-x: hidden; touch-action: pan-y; user-select: none; }
+        .home-logo-scroll .home-logo-set { gap: 20px; padding-right: 20px; }
+        .home-logo-scroll .home-logo-set img { height: 28px; width: auto; }
+        @media (min-width: 640px) {
+          .home-logo-scroll .home-logo-set { gap: 32px; padding-right: 32px; }
+          .home-logo-scroll .home-logo-set img { height: 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .home-logo-scroll .home-gallery-track { width: 100%; }
+          .home-logo-scroll .home-logo-set { width: 100%; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 0 24px; box-sizing: border-box; }
+          .home-logo-scroll .home-logo-set[aria-hidden] { display: none; }
+          .home-logo-scroll .home-logo-set img { max-width: 100%; object-fit: contain; }
+        }
+      `}</style>
       <div ref={rowRef} role="region" aria-label="Brands we've worked with" className="home-logo-scroll">
         <div className="home-gallery-track">
           {[false, true].map(duplicate => (

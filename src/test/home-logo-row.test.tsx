@@ -36,32 +36,56 @@ describe("brand logo row", () => {
     }
     expect(row.querySelector('[aria-hidden="true"]')?.querySelectorAll("img")).toHaveLength(48);
   });
-  it("moves right and wraps, pauses on hover and touch, and resumes after interaction", () => {
+  it("moves right and keeps moving during hover, pointer, touch and wheel input", () => {
     const { row, frame } = setup();
     const tick = frame.mock.calls.at(-1)![0];
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
+    cancel.mockClear();
     tick(1000); tick(2000);
     expect(row.scrollLeft).toBe(9970);
     fireEvent.mouseEnter(row);
-    frame.mockClear();
-    vi.advanceTimersByTime(2000);
-    expect(frame).not.toHaveBeenCalled();
-    fireEvent.mouseLeave(row);
-    vi.advanceTimersByTime(1500);
-    expect(frame).toHaveBeenCalledTimes(1);
+    fireEvent.pointerDown(row);
     fireEvent.touchStart(row);
-    frame.mockClear();
-    vi.advanceTimersByTime(2000);
-    expect(frame).not.toHaveBeenCalled();
+    fireEvent.wheel(row, { deltaX: 140 });
+    expect(cancel).not.toHaveBeenCalled();
+    tick(3000);
+    expect(row.scrollLeft).toBe(9940);
     fireEvent.touchEnd(window, { touches: [] });
-    vi.advanceTimersByTime(1500);
-    expect(frame).toHaveBeenCalledTimes(1);
+    fireEvent.mouseLeave(row);
+    expect(cancel).not.toHaveBeenCalled();
   });
   it("does not auto-scroll with reduced motion", () => {
     const { row, frame } = setup(true);
     vi.advanceTimersByTime(3000);
     expect(frame).not.toHaveBeenCalled();
-    row.scrollLeft = 120;
-    fireEvent.scroll(row);
-    expect(row.scrollLeft).toBe(120);
+    expect(row.scrollLeft).toBe(0);
+  });
+  it("pauses while the tab is hidden and resumes when visible", () => {
+    const { frame } = setup();
+    const hidden = vi.spyOn(document, "hidden", "get");
+    hidden.mockReturnValue(true);
+    frame.mockClear();
+    fireEvent(document, new Event("visibilitychange"));
+    expect(frame).not.toHaveBeenCalled();
+    hidden.mockReturnValue(false);
+    fireEvent(document, new Event("visibilitychange"));
+    expect(frame).toHaveBeenCalledTimes(1);
+  });
+  it("pauses offscreen and resumes when the row comes into view", () => {
+    let notify: IntersectionObserverCallback;
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: IntersectionObserverCallback) { notify = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
+    render(<HomeLogoRow />);
+    const row = screen.getByRole("region", { name: "Brands we've worked with" });
+    expect(frame).not.toHaveBeenCalled();
+    notify!([{ isIntersecting: true, target: row } as unknown as IntersectionObserverEntry], {} as IntersectionObserver);
+    expect(frame).toHaveBeenCalledTimes(1);
+    frame.mockClear();
+    notify!([{ isIntersecting: false, target: row } as unknown as IntersectionObserverEntry], {} as IntersectionObserver);
+    expect(frame).not.toHaveBeenCalled();
   });
 });
