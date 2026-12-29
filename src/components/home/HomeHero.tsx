@@ -16,13 +16,15 @@ const TRADES = [
   "Physical therapy",
 ];
 
-// Auto-scrolling trades row for small screens. Pauses when offscreen; static under reduced motion.
+// Auto-scrolling trades row for small screens. Pauses when offscreen; swipeable under reduced motion.
 const Marquee = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("paused", !e.isIntersecting));
+    const track = trackRef.current;
+    if (!el || !track || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => track.classList.toggle("paused", !e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -36,11 +38,13 @@ const Marquee = () => {
     </span>
   );
   return (
-    <div className="lg:hidden overflow-hidden home-marquee-mask py-4 home-tag text-slate-deep">
-      <div ref={ref} className="home-marquee px-4 sm:px-6">
+    <div ref={ref} className="relative lg:hidden overflow-hidden home-marquee-wrapper py-4 home-tag text-slate-deep">
+      <div ref={trackRef} className="home-marquee px-4 sm:px-6">
         {row(false)}
         {row(true)}
       </div>
+      <div aria-hidden className="home-marquee-edge absolute inset-y-0 left-0 w-8 pointer-events-none" />
+      <div aria-hidden className="home-marquee-edge absolute inset-y-0 right-0 w-8 pointer-events-none" />
     </div>
   );
 };
@@ -106,10 +110,11 @@ const HomeHero = () => {
         </figure>
       </div>
     </div>
-    <div className="relative border-t border-paper/60 bg-paper/75 backdrop-blur-md">
+    <div className="relative border-t border-paper/60">
+      <div aria-hidden className="absolute inset-0 bg-paper/75 backdrop-blur-md pointer-events-none" />
       {/* Phones and tablets: an auto-scrolling row. All text stays visible; it only moves sideways. */}
       <Marquee />
-      <div className="hidden lg:flex max-w-[1300px] mx-auto px-6 py-5 flex-wrap gap-x-10 gap-y-2 home-tag text-slate-deep">
+      <div className="relative hidden lg:flex max-w-[1300px] mx-auto px-6 py-5 flex-wrap gap-x-10 gap-y-2 home-tag text-slate-deep">
         {TRADES.map((t) => (
           <span key={t}>{t}</span>
         ))}
