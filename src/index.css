@@ -204,6 +204,18 @@ strong, b {
 
 /* ---------- Home page (2027) ---------- */
 /* One-time, transform-only graphics and blocks. No hidden states or text fades. */
+/* Match each first keyframe before the observer fires, avoiding a visible reset. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-2027 [data-home-motion="block"]:not(.home-motion-played) { transform: translateY(32px); }
+  .home-2027 [data-home-motion="icon"]:not(.home-motion-played) { transform: translateY(6px) rotate(-5deg); }
+  .home-2027 [data-home-motion="photo"]:not(.home-motion-played) { transform: translateY(10px) scale(0.97); }
+  .home-2027 [data-home-motion="background"]:not(.home-motion-played) { transform: scale(1.035); }
+  .home-2027 [data-home-motion="rule"]:not(.home-motion-played) { transform: scaleX(0.88); transform-origin: left; }
+  .home-2027 [data-home-motion="accent"]:not(.home-motion-played) { transform: skewX(-14deg) scaleY(0.75); }
+  .home-2027 [data-home-motion="stripes"]:not(.home-motion-played) { transform: translateX(16px); }
+  .home-2027 [data-home-motion="chart"]:not(.home-motion-played) .home-bar { transform: scaleY(0.15); }
+  .home-hero-visual:not(.in-view) :is(.home-hero-rise, .home-hero-booking-rise) { transform: translateY(48px); }
+}
 @keyframes home-block-rise {
   from { transform: translateY(32px); }
   to { transform: translateY(0); }
@@ -259,7 +271,7 @@ strong, b {
 /* Retainer perks visuals: bars grow once. */
 .home-bar { transform-box: fill-box; transform-origin: bottom; }
 @keyframes home-bar-grow {
-  from { transform: scaleY(0); }
+  from { transform: scaleY(0.15); }
   to { transform: scaleY(1); }
 }
 .home-2027 [data-home-motion="chart"].home-motion-played .home-bar {
@@ -441,7 +453,7 @@ strong, b {
   transform: rotate(45deg);
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-2027 .home-motion-played {
+  .home-2027 [data-home-motion].home-motion-played {
     animation: none;
   }
   .home-hero-visual.in-view :is(.home-hero-rise, .home-hero-booking-rise) {
