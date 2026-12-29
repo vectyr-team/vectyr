@@ -45,7 +45,7 @@ const HomeGallery = () => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let visible = !("IntersectionObserver" in window);
     let hovered = finePointer.matches && el.matches(":hover");
-    let focused = el.contains(document.activeElement);
+    let focused = !!el.querySelector(":focus-visible");
     let pressed = false;
     let touching = false;
     let disposed = false;
@@ -76,9 +76,9 @@ const HomeGallery = () => {
     };
     const pause = () => { resumeAt = performance.now() + 1500; sync(); };
     const enter = () => { if (finePointer.matches) { hovered = true; pause(); } };
-    const leave = () => { hovered = false; pause(); };
-    const focus = () => { focused = true; pause(); };
-    const blur = (event: FocusEvent) => { focused = el.contains(event.relatedTarget as Node); pause(); };
+    const leave = () => { hovered = false; focused = false; pause(); };
+    const focus = () => { focused = !!el.querySelector(":focus-visible"); pause(); };
+    const blur = (event: FocusEvent) => { focused = el.contains(event.relatedTarget as Node) && (event.relatedTarget as Element)?.matches(":focus-visible"); pause(); };
     const down = () => { pressed = true; pause(); };
     const up = () => { if (pressed) { pressed = false; pause(); } };
     const touchStart = () => { touching = true; pause(); };

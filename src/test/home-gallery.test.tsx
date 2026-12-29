@@ -1,9 +1,35 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import HomeGallery from "@/components/home/HomeGallery";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 describe("brand work lightbox", () => {
+  it("resumes after the pointer leaves even when a gallery card still has focus", () => {
+    vi.useFakeTimers();
+    vi.spyOn(window, "matchMedia").mockImplementation(query => ({
+      matches: query.includes("hover: hover"), media: query,
+      addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    } as unknown as MediaQueryList));
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(private callback: IntersectionObserverCallback) {}
+      observe(target: Element) { this.callback([{ isIntersecting: true, target } as IntersectionObserverEntry], this as unknown as IntersectionObserver); }
+      disconnect() {}
+    });
+    const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
+    render(<HomeGallery />);
+    const gallery = screen.getByRole("region", { name: "Brand work gallery" });
+    const card = screen.getByRole("button", { name: "Open Vital Wealth and Retirement brand" });
+    fireEvent.mouseEnter(gallery);
+    card.focus();
+    frame.mockClear();
+    vi.advanceTimersByTime(2000);
+    expect(frame).not.toHaveBeenCalled();
+    fireEvent.mouseLeave(gallery);
+    vi.advanceTimersByTime(1500);
+    expect(frame).toHaveBeenCalledTimes(1);
+    expect(card).toHaveFocus();
+    vi.unstubAllGlobals();
+  });
   it("opens the chosen image and cycles through all twelve in order", () => {
     render(<HomeGallery />);
     fireEvent.click(screen.getByRole("button", { name: "Open Rx Rehab Physical Therapy brand" }));
