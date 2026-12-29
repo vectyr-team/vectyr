@@ -16,7 +16,7 @@ function setup(reduced = false) {
   });
   const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
   render(<HomeLogoRow />);
-  const row = screen.getByRole("region", { name: "Brands we've worked with" }).querySelectorAll<HTMLDivElement>(".home-logo-scroll")[1];
+  const row = screen.getByRole("region", { name: "Brands we've worked with" }).querySelectorAll<HTMLDivElement>(".home-logo-scroll")[0];
   Object.defineProperty(row, "scrollWidth", { value: 20000 });
   Object.defineProperty(row, "clientWidth", { value: 1280 });
   return { row, frame };
@@ -43,7 +43,7 @@ describe("brand logo row", () => {
   });
   it("moves right and keeps moving during hover, pointer, touch and wheel input", () => {
     const { row, frame } = setup();
-    const tick = frame.mock.calls.at(-1)![0];
+    const tick = frame.mock.calls[0][0];
     const cancel = vi.spyOn(window, "cancelAnimationFrame");
     cancel.mockClear();
     tick(1000); tick(2000);
@@ -64,6 +64,17 @@ describe("brand logo row", () => {
     vi.advanceTimersByTime(3000);
     expect(frame).not.toHaveBeenCalled();
     expect(row.scrollLeft).toBe(0);
+  });
+  it("moves the bottom row left, opposite the top row", () => {
+    const { frame } = setup();
+    const bottom = screen.getByRole("region", { name: "Brands we've worked with" }).querySelectorAll<HTMLDivElement>(".home-logo-scroll")[1];
+    Object.defineProperty(bottom, "scrollWidth", { value: 20000 });
+    Object.defineProperty(bottom, "clientWidth", { value: 1280 });
+    const tick = frame.mock.calls.at(-1)![0];
+    tick(1000); tick(2000);
+    expect(bottom.scrollLeft).toBe(30);
+    tick(3000);
+    expect(bottom.scrollLeft).toBe(60);
   });
   it("pauses while the tab is hidden and resumes when visible", () => {
     const { frame } = setup();

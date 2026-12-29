@@ -99,7 +99,7 @@ const LOGOS = [
   { asset: wicked, alt: "Wicked Racks logo", width: 600, height: 120 },
 ];
 
-const LogoStrip = ({ logos }: { logos: typeof LOGOS }) => {
+const LogoStrip = ({ logos, direction = -1 }: { logos: typeof LOGOS; direction?: number }) => {
   const rowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = rowRef.current;
@@ -116,7 +116,7 @@ const LogoStrip = ({ logos }: { logos: typeof LOGOS }) => {
     };
     const stop = () => { cancelAnimationFrame(frame); frame = 0; previous = 0; };
     const tick = (now: number) => {
-      if (previous) position = wrap(position - (now - previous) * 0.03);
+      if (previous) position = wrap(position + direction * (now - previous) * 0.03);
       previous = now;
       el.scrollLeft = position;
       frame = requestAnimationFrame(tick);
@@ -138,7 +138,7 @@ const LogoStrip = ({ logos }: { logos: typeof LOGOS }) => {
       document.removeEventListener("visibilitychange", sync);
       reduced.removeEventListener("change", change);
     };
-  }, []);
+  }, [direction]);
   return (
     <div className="relative">
       <style>{`
@@ -173,7 +173,7 @@ const LogoStrip = ({ logos }: { logos: typeof LOGOS }) => {
 const HomeLogoRow = () => (
   <div role="region" aria-label="Brands we've worked with" className="flex flex-col gap-8">
     <LogoStrip logos={LOGOS.slice(0, 24)} />
-    <LogoStrip logos={LOGOS.slice(24)} />
+    <LogoStrip logos={LOGOS.slice(24)} direction={1} />
   </div>
 );
 export default HomeLogoRow;
