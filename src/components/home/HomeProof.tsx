@@ -92,7 +92,7 @@ const HomeProof = () => {
                   {lead.headline && (
                     <div className="font-headline font-bold text-[22px] text-flame-deep">{lead.headline}</div>
                   )}
-                  <blockquote className="mt-3 font-body font-semibold tracking-[-0.03em] text-[21px] sm:text-[34px] leading-[1.28]">
+                  <blockquote className="mt-3 font-body font-normal tracking-[-0.03em] text-[21px] sm:text-[34px] leading-[1.28]">
                     {lead.quote}
                   </blockquote>
                 </div>
