@@ -4,7 +4,7 @@ import { Plus } from "./HomeUi";
 const FAQ = [
   {
     q: "Who pays for the ads?",
-    a: "You pay Meta directly for ad spend, so every dollar of it goes to reaching customers. Our monthly fee covers building, running, testing and improving the campaigns.",
+    a: "You pay Meta directly for ad spend, so every dollar of it goes to reaching customers. We link the ad account to your card, and spend can vary month to month. We always approve the budget with you before any campaign runs. Our monthly fee covers building, running, testing and improving the campaigns.",
   },
   {
     q: "Am I locked into a long contract?",
