@@ -42,9 +42,7 @@ const HomeGallery = () => {
     const el = rowRef.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let visible = !("IntersectionObserver" in window);
-    let hovered = finePointer.matches && el.matches(":hover");
     let focused = !!el.querySelector(":focus-visible");
     let pressed = false;
     let touching = false;
@@ -70,15 +68,13 @@ const HomeGallery = () => {
     const sync = () => {
       stop();
       clearTimeout(timer);
-      if (disposed || open || reduced.matches || !visible || document.hidden || hovered || focused || pressed || touching) return;
+      if (disposed || open || reduced.matches || !visible || document.hidden || focused || pressed || touching) return;
       const remaining = resumeAt - performance.now();
       if (remaining > 0) { timer = setTimeout(sync, remaining); return; }
       position = wrap(el.scrollLeft);
       frame = requestAnimationFrame(tick);
     };
     const pause = () => { resumeAt = performance.now() + 1500; sync(); };
-    const enter = () => { if (finePointer.matches) { hovered = true; pause(); } };
-    const leave = () => { hovered = false; focused = false; pause(); };
     const focus = () => { focused = !!el.querySelector(":focus-visible"); pause(); };
     const blur = (event: FocusEvent) => { focused = el.contains(event.relatedTarget as Node) && (event.relatedTarget as Element)?.matches(":focus-visible"); pause(); };
     const down = (event: PointerEvent) => {
@@ -119,8 +115,6 @@ const HomeGallery = () => {
     const change = () => { if (reduced.matches) el.scrollLeft = position = 0; sync(); };
     const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }) : undefined;
     observer?.observe(el);
-    el.addEventListener("mouseenter", enter);
-    el.addEventListener("mouseleave", leave);
     el.addEventListener("focusin", focus);
     el.addEventListener("focusout", blur);
     el.addEventListener("pointerdown", down, { passive: true });
@@ -138,8 +132,6 @@ const HomeGallery = () => {
     sync();
     return () => {
       disposed = true; stop(); clearTimeout(timer); observer?.disconnect();
-      el.removeEventListener("mouseenter", enter);
-      el.removeEventListener("mouseleave", leave);
       el.removeEventListener("focusin", focus);
       el.removeEventListener("focusout", blur);
       el.removeEventListener("pointerdown", down);

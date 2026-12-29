@@ -26,7 +26,7 @@ describe("brand work lightbox", () => {
     fireEvent.click(card, { detail: 1 });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
-  it("resumes after the pointer leaves even when a gallery card still has focus", () => {
+  it("keeps scrolling while the pointer enters, hovers over, and leaves the gallery", () => {
     vi.useFakeTimers();
     vi.spyOn(window, "matchMedia").mockImplementation(query => ({
       matches: query.includes("hover: hover"), media: query,
@@ -38,18 +38,22 @@ describe("brand work lightbox", () => {
       disconnect() {}
     });
     const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
+    const cancel = vi.spyOn(window, "cancelAnimationFrame");
     render(<HomeGallery />);
     const gallery = screen.getByRole("region", { name: "Brand work gallery" });
-    const card = screen.getByRole("button", { name: "Open Vital Wealth and Retirement brand" });
+    Object.defineProperty(gallery, "scrollWidth", { value: 9600 });
+    Object.defineProperty(gallery, "clientWidth", { value: 1280 });
+    const tick = frame.mock.calls.at(-1)![0];
+    cancel.mockClear();
     fireEvent.mouseEnter(gallery);
-    card.focus();
-    frame.mockClear();
-    vi.advanceTimersByTime(2000);
-    expect(frame).not.toHaveBeenCalled();
+    expect(cancel).not.toHaveBeenCalled();
+    tick(1000);
+    tick(2000);
+    expect(gallery.scrollLeft).toBe(30);
     fireEvent.mouseLeave(gallery);
-    vi.advanceTimersByTime(1500);
-    expect(frame).toHaveBeenCalledTimes(1);
-    expect(card).toHaveFocus();
+    expect(cancel).not.toHaveBeenCalled();
+    tick(3000);
+    expect(gallery.scrollLeft).toBe(60);
     vi.unstubAllGlobals();
   });
   it("opens the chosen image and cycles through all twelve in order", () => {
