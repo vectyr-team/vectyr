@@ -48,6 +48,8 @@ const HomeGallery = () => {
     let focused = !!el.querySelector(":focus-visible");
     let pressed = false;
     let touching = false;
+    let mouseDrag: { startX: number; lastX: number } | null = null;
+    let dragged = false;
     let disposed = false;
     let position = el.scrollLeft;
     let frame = 0;
@@ -79,8 +81,32 @@ const HomeGallery = () => {
     const leave = () => { hovered = false; focused = false; pause(); };
     const focus = () => { focused = !!el.querySelector(":focus-visible"); pause(); };
     const blur = (event: FocusEvent) => { focused = el.contains(event.relatedTarget as Node) && (event.relatedTarget as Element)?.matches(":focus-visible"); pause(); };
-    const down = () => { pressed = true; pause(); };
-    const up = () => { if (pressed) { pressed = false; pause(); } };
+    const down = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      pressed = true;
+      dragged = false;
+      mouseDrag = event.pointerType === "mouse" ? { startX: event.clientX, lastX: event.clientX } : null;
+      pause();
+    };
+    const drag = (event: PointerEvent) => {
+      if (!mouseDrag || !pressed) return;
+      if (!dragged && Math.abs(event.clientX - mouseDrag.startX) < 6) return;
+      dragged = true;
+      el.classList.add("home-gallery-dragging");
+      const next = el.scrollLeft + mouseDrag.lastX - event.clientX;
+      el.scrollLeft = reduced.matches ? next : wrap(next);
+      mouseDrag.lastX = event.clientX;
+      position = el.scrollLeft;
+      pause();
+    };
+    const up = () => {
+      mouseDrag = null;
+      el.classList.remove("home-gallery-dragging");
+      if (pressed) { pressed = false; pause(); }
+    };
+    const click = (event: MouseEvent) => {
+      if (dragged && event.detail > 0) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+    };
     const touchStart = () => { touching = true; pause(); };
     const touchEnd = (event: TouchEvent) => { if (touching) { touching = event.touches.length > 0; pause(); } };
     const scroll = () => {
@@ -98,10 +124,12 @@ const HomeGallery = () => {
     el.addEventListener("focusin", focus);
     el.addEventListener("focusout", blur);
     el.addEventListener("pointerdown", down, { passive: true });
+    el.addEventListener("click", click, true);
     el.addEventListener("touchstart", touchStart, { passive: true });
     el.addEventListener("wheel", pause, { passive: true });
     el.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointermove", drag, { passive: true });
     window.addEventListener("pointercancel", up);
     window.addEventListener("touchend", touchEnd, { passive: true });
     window.addEventListener("touchcancel", touchEnd, { passive: true });
@@ -115,10 +143,13 @@ const HomeGallery = () => {
       el.removeEventListener("focusin", focus);
       el.removeEventListener("focusout", blur);
       el.removeEventListener("pointerdown", down);
+      el.removeEventListener("click", click, true);
+      el.classList.remove("home-gallery-dragging");
       el.removeEventListener("touchstart", touchStart);
       el.removeEventListener("wheel", pause);
       el.removeEventListener("scroll", scroll);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointermove", drag);
       window.removeEventListener("pointercancel", up);
       window.removeEventListener("touchend", touchEnd);
       window.removeEventListener("touchcancel", touchEnd);
@@ -132,7 +163,7 @@ const HomeGallery = () => {
       {IMAGES.map(({ asset, alt }, index) => (
         <button key={alt} type="button" aria-label={`Open ${alt}`} tabIndex={duplicate ? -1 : 0}
           className="home-gallery-card" onClick={event => { clickedRef.current = event.currentTarget; setActive(index); }}>
-          <img src={asset.url} alt={alt} width={1200} height={900} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          <img src={asset.url} alt={alt} width={1200} height={900} loading="lazy" decoding="async" draggable={false} className="w-full h-full object-cover" />
         </button>
       ))}
     </div>

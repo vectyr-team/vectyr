@@ -4,6 +4,28 @@ import HomeGallery from "@/components/home/HomeGallery";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 describe("brand work lightbox", () => {
+  it("drags the row without opening an image, and still opens images on a normal click", () => {
+    render(<HomeGallery />);
+    const gallery = screen.getByRole("region", { name: "Brand work gallery" });
+    const card = screen.getByRole("button", { name: "Open Vital Wealth and Retirement brand" });
+    Object.defineProperty(gallery, "scrollWidth", { value: 9600 });
+    Object.defineProperty(gallery, "clientWidth", { value: 1280 });
+    const pointer = (type: string, x: number) => {
+      const event = new MouseEvent(type, { clientX: x, button: 0, bubbles: true });
+      Object.defineProperty(event, "pointerType", { value: "mouse" });
+      fireEvent(type === "pointerdown" ? card : window, event);
+    };
+    pointer("pointerdown", 300);
+    pointer("pointermove", 180);
+    expect(gallery.scrollLeft).toBe(120);
+    pointer("pointerup", 180);
+    fireEvent.click(card, { detail: 1 });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    pointer("pointerdown", 180);
+    pointer("pointerup", 180);
+    fireEvent.click(card, { detail: 1 });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
   it("resumes after the pointer leaves even when a gallery card still has focus", () => {
     vi.useFakeTimers();
     vi.spyOn(window, "matchMedia").mockImplementation(query => ({

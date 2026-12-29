@@ -364,11 +364,15 @@ strong, b {
   scrollbar-width: none;
   touch-action: pan-x pan-y;
   padding: 12px 0 40px;
+  cursor: grab;
+  user-select: none;
 }
+.home-gallery-scroll.home-gallery-dragging { cursor: grabbing; }
 .home-gallery-scroll::-webkit-scrollbar { display: none; }
 .home-gallery-track { display: flex; width: max-content; }
 .home-gallery-set { display: flex; flex: none; gap: 20px; padding-right: 20px; }
 .home-gallery-card {
+  cursor: inherit;
   width: 260px;
   aspect-ratio: 4 / 3;
   flex: none;
