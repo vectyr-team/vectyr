@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import highlevelReputation from "@/assets/highlevel-reputation.jpg";
+import highlevelReputation from "@/assets/highlevel-reputation.png";
 import { Ghost } from "./HomeUi";
 
 const ITEMS = [
@@ -39,7 +39,7 @@ const Panel = ({
   </div>
 );
 
-// Real HighLevel screenshot, untouched, straight on the band: multiply blends its white background into the gray.
+// Real HighLevel screenshot, untouched, straight on the band: the PNG is transparent, so the gray shows through its fade.
 const AccountVisual = () => (
   <img
     src={highlevelReputation}
@@ -50,7 +50,7 @@ const AccountVisual = () => (
     decoding="async"
     draggable={false}
     data-home-motion="block"
-    className="block w-full h-auto object-contain mix-blend-multiply select-none"
+    className="block w-full h-auto object-contain select-none"
   />
 );
 
