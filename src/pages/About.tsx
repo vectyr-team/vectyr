@@ -161,7 +161,7 @@ const About = () => {
                   the customer better than the customer expected to be understood.
                 </p>
                 <div className="pt-3 px-2 sm:px-0">
-                  <Cta href="https://buy.cakejerky.com" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                  <Cta href="https://svc.lulu.com/?items=b4d324dc-629d-4849-90dd-234268a0ef32" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                     Buy Cake Jerky
                   </Cta>
                 </div>
