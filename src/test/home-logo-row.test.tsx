@@ -16,7 +16,7 @@ function setup(reduced = false) {
   });
   const frame = vi.spyOn(window, "requestAnimationFrame").mockReturnValue(1);
   render(<HomeLogoRow />);
-  const row = screen.getByRole("region", { name: "Brands we've worked with" });
+  const row = screen.getByRole("region", { name: "Brands we've worked with" }).querySelectorAll<HTMLDivElement>(".home-logo-scroll")[1];
   Object.defineProperty(row, "scrollWidth", { value: 20000 });
   Object.defineProperty(row, "clientWidth", { value: 1280 });
   return { row, frame };
@@ -34,7 +34,12 @@ describe("brand logo row", () => {
       expect(logo).not.toHaveAttribute("tabindex");
       expect(logo.closest("a,button")).toBeNull();
     }
-    expect(row.querySelector('[aria-hidden="true"]')?.querySelectorAll("img")).toHaveLength(48);
+    const region = screen.getByRole("region", { name: "Brands we've worked with" });
+    expect(region.querySelectorAll(".home-logo-scroll")).toHaveLength(2);
+    for (const strip of region.querySelectorAll(".home-logo-scroll")) {
+      expect(strip.querySelector('.home-logo-set:not([aria-hidden])')?.querySelectorAll("img")).toHaveLength(24);
+      expect(strip.querySelector('[aria-hidden="true"]')?.querySelectorAll("img")).toHaveLength(24);
+    }
   });
   it("moves right and keeps moving during hover, pointer, touch and wheel input", () => {
     const { row, frame } = setup();
@@ -69,7 +74,7 @@ describe("brand logo row", () => {
     expect(frame).not.toHaveBeenCalled();
     hidden.mockReturnValue(false);
     fireEvent(document, new Event("visibilitychange"));
-    expect(frame).toHaveBeenCalledTimes(1);
+    expect(frame).toHaveBeenCalledTimes(2);
   });
   it("pauses offscreen and resumes when the row comes into view", () => {
     let notify: IntersectionObserverCallback;

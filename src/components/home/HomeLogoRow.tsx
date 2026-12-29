@@ -99,7 +99,7 @@ const LOGOS = [
   { asset: wicked, alt: "Wicked Racks logo", width: 600, height: 120 },
 ];
 
-const HomeLogoRow = () => {
+const LogoStrip = ({ logos }: { logos: typeof LOGOS }) => {
   const rowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = rowRef.current;
@@ -156,11 +156,11 @@ const HomeLogoRow = () => {
           .home-logo-scroll .home-logo-set img { max-width: 100%; object-fit: contain; }
         }
       `}</style>
-      <div ref={rowRef} role="region" aria-label="Brands we've worked with" className="home-logo-scroll">
+      <div ref={rowRef} className="home-logo-scroll">
         <div className="home-gallery-track">
           {[false, true].map(duplicate => (
             <div key={String(duplicate)} className="home-logo-set" aria-hidden={duplicate || undefined}>
-              {LOGOS.map(({ asset, alt, width, height }) => <img key={alt} src={asset.url} alt={alt} width={width} height={height} loading="lazy" decoding="async" draggable={false} />)}
+              {logos.map(({ asset, alt, width, height }) => <img key={alt} src={asset.url} alt={alt} width={width} height={height} loading="lazy" decoding="async" draggable={false} />)}
             </div>
           ))}
         </div>
@@ -170,4 +170,10 @@ const HomeLogoRow = () => {
     </div>
   );
 };
+const HomeLogoRow = () => (
+  <div role="region" aria-label="Brands we've worked with" className="flex flex-col gap-8">
+    <LogoStrip logos={LOGOS.slice(0, 24)} />
+    <LogoStrip logos={LOGOS.slice(24)} />
+  </div>
+);
 export default HomeLogoRow;
