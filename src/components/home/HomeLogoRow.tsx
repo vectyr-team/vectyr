@@ -143,15 +143,15 @@ const HomeLogoRow = () => {
     <div className="relative">
       <style>{`
         .home-logo-scroll { overflow-x: hidden; touch-action: pan-y; user-select: none; }
-        .home-logo-scroll .home-logo-set { gap: 20px; padding-right: 20px; }
+        .home-logo-scroll .home-logo-set { gap: 32px; padding-right: 32px; }
         .home-logo-scroll .home-logo-set img { height: 28px; width: auto; }
         @media (min-width: 640px) {
-          .home-logo-scroll .home-logo-set { gap: 32px; padding-right: 32px; }
+          .home-logo-scroll .home-logo-set { gap: 48px; padding-right: 48px; }
           .home-logo-scroll .home-logo-set img { height: 40px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .home-logo-scroll .home-gallery-track { width: 100%; }
-          .home-logo-scroll .home-logo-set { width: 100%; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 0 24px; box-sizing: border-box; }
+          .home-logo-scroll .home-logo-set { width: 100%; flex-wrap: wrap; justify-content: center; gap: 24px 48px; padding: 0 24px; box-sizing: border-box; }
           .home-logo-scroll .home-logo-set[aria-hidden] { display: none; }
           .home-logo-scroll .home-logo-set img { max-width: 100%; object-fit: contain; }
         }
