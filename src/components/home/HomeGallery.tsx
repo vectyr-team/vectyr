@@ -138,7 +138,7 @@ const HomeGallery = () => {
     </div>
   );
   return (
-    <section aria-labelledby="home-gallery-title" className="bg-paper text-void py-16 sm:py-24">
+    <section aria-labelledby="home-gallery-title" className="bg-paper bg-gradient-to-b from-muted to-paper text-void py-16 sm:py-24">
       <div className="max-w-[1300px] mx-auto px-4 sm:px-6">
         <h2 id="home-gallery-title" className="font-headline !font-extrabold tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[44px] text-balance">Brands we've built.</h2>
       </div>
