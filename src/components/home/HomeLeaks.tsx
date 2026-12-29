@@ -30,7 +30,7 @@ const HomeLeaks = () => (
     <Bg src={facets.url} className="opacity-50" wash="bg-void/60" />
     <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
       <div className="grid lg:grid-cols-12 gap-x-10 gap-y-6 items-end">
-        <h2 className="lg:col-span-7 font-headline !font-extrabold tracking-[-0.03em] !leading-[1] text-paper text-[40px] sm:text-[60px]">
+        <h2 className="lg:col-span-7 font-headline tracking-[-0.03em] !leading-[1] text-paper text-[40px] sm:text-[60px]">
           Where good leads <br className="hidden sm:block" />
           go to die.
         </h2>

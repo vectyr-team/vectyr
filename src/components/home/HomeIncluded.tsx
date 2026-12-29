@@ -12,7 +12,7 @@ const ITEMS = [
 const HomeIncluded = () => (
   <section className="relative bg-paper text-void overflow-hidden">
     <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-12 gap-8 sm:gap-10">
-      <h2 className="lg:col-span-4 font-headline !font-extrabold tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[44px]">
+      <h2 className="lg:col-span-4 font-headline tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[44px]">
         Every active retainer comes with this.
       </h2>
       <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-10">

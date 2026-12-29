@@ -25,7 +25,7 @@ const HomeBrandLayer = () => (
     <Bg src={facets.url} className="opacity-50" wash="bg-void/60" />
     <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32 grid lg:grid-cols-12 gap-x-14 gap-y-6">
       <div className="lg:col-span-6">
-        <h2 className="font-headline !font-extrabold tracking-[-0.03em] text-[36px] sm:text-[52px] !leading-[1] text-paper">
+        <h2 className="font-headline tracking-[-0.03em] text-[36px] sm:text-[52px] !leading-[1] text-paper">
           Brand design, refreshes and rebrands.
         </h2>
         <Cta href={BOOK_URL} className="mt-8 w-full sm:w-auto">

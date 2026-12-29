@@ -68,7 +68,7 @@ const Builder = ({ picked, toggle }: PickProps) => {
   return (
     <div id="build" className="mt-14 sm:mt-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
       <div className="lg:col-span-5">
-        <h3 className="font-headline !font-extrabold tracking-[-0.03em] text-[34px] sm:text-[44px] !leading-[1.02] text-void">
+        <h3 className="font-headline tracking-[-0.03em] text-[34px] sm:text-[44px] !leading-[1.02] text-void">
           Build your plan.
         </h3>
         <p className="mt-3 text-coal max-w-[420px]">
@@ -154,7 +154,7 @@ const HomePricing = () => {
     <section id="plans" className="relative overflow-hidden bg-mist text-void scroll-mt-16 lg:scroll-mt-[68px]">
       <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
         <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
-          <h2 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[1] text-void text-[40px] sm:text-[60px] max-w-[760px]">
+          <h2 className="font-headline tracking-[-0.03em] !leading-[1] text-void text-[40px] sm:text-[60px] max-w-[760px]">
             Three plans. Each one plugs a different hole.
           </h2>
           <p className="text-lg text-coal max-w-[340px]">

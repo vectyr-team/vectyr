@@ -29,7 +29,7 @@ const HomeFaq = () => {
   return (
     <section className="bg-paper text-void">
       <div className="max-w-[820px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-        <h2 className="text-center font-headline !font-extrabold tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] text-void">
+        <h2 className="text-center font-headline tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] text-void">
           Straight answers.
         </h2>
         <div className="mt-8 sm:mt-12 border-t border-hairline">

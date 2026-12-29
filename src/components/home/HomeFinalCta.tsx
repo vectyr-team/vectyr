@@ -16,7 +16,7 @@ const HomeFinalCta = () => (
     />
     <div className="relative max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
       <div className="lg:col-span-7">
-        <h2 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[0.98] text-paper text-[40px] sm:text-[72px]">
+        <h2 className="font-headline tracking-[-0.03em] !leading-[0.98] text-paper text-[40px] sm:text-[72px]">
           Let’s find your leaks.
         </h2>
         <p className="mt-6 text-lg text-mist/85 max-w-[540px]">

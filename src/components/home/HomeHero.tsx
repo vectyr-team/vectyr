@@ -165,7 +165,7 @@ const HomeHero = () => {
     />
     <div className="relative flex-1 w-full max-w-[1300px] mx-auto px-6 pt-14 pb-16 sm:py-20 lg:py-32 grid lg:grid-cols-12 gap-x-16 xl:gap-x-24 gap-y-14 items-center content-center">
       <div className="lg:col-span-6">
-        <h1 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[1.08] sm:!leading-[0.98] text-void text-[40px] sm:text-[60px] xl:text-[72px]">
+        <h1 className="font-headline tracking-[-0.03em] !leading-[1.08] sm:!leading-[0.98] text-void text-[40px] sm:text-[60px] xl:text-[72px]">
           We fill your calendar with booked jobs.
         </h1>
         <p className="mt-7 sm:mt-8 text-[17px] sm:text-xl text-coal max-w-[520px]">

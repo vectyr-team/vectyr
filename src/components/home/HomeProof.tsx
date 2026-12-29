@@ -69,7 +69,7 @@ const HomeProof = () => {
     <section className="bg-mist text-void">
       <div className="max-w-[1300px] mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] max-w-[720px]">
+          <h2 className="font-headline tracking-[-0.03em] !leading-[1.02] text-[36px] sm:text-[48px] max-w-[720px]">
             Owners say it better than we do.
           </h2>
           <p className="text-coal max-w-[320px]">
