@@ -7,6 +7,7 @@ import HomeHero from "@/components/home/HomeHero";
 import HomeLeaks from "@/components/home/HomeLeaks";
 import HomePricing from "@/components/home/HomePricing";
 import HomeIncluded from "@/components/home/HomeIncluded";
+import HomeGallery from "@/components/home/HomeGallery";
 import HomeBrandLayer from "@/components/home/HomeBrandLayer";
 import HomeProof from "@/components/home/HomeProof";
 import HomeFaq from "@/components/home/HomeFaq";
@@ -29,6 +30,7 @@ const Index = () => {
         <HomeLeaks />
         <HomePricing />
         <HomeIncluded />
+        <HomeGallery />
         <HomeBrandLayer />
         <HomeProof />
         <HomeFaq />
