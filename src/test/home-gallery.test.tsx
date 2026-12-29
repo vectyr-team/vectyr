@@ -60,12 +60,11 @@ describe("brand work lightbox", () => {
     render(<HomeGallery />);
     fireEvent.click(screen.getByRole("button", { name: "Open Rx Rehab Physical Therapy brand" }));
     expect(screen.getByRole("dialog")).toContainElement(screen.getByRole("img", { name: "Rx Rehab Physical Therapy brand" }));
-    expect(screen.getByText("3 / 12")).toBeInTheDocument();
+    expect(screen.getByText("2 / 12")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Next image" }));
-    expect(screen.getByText("4 / 12")).toBeInTheDocument();
-    fireEvent.keyDown(screen.getByRole("dialog"), { key: "ArrowLeft" });
     expect(screen.getByText("3 / 12")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "ArrowLeft" });
+    expect(screen.getByText("2 / 12")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
     fireEvent.click(screen.getByRole("button", { name: "Previous image" }));
     expect(screen.getByText("12 / 12")).toBeInTheDocument();

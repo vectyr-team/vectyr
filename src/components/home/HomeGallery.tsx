@@ -18,8 +18,8 @@ import cover from "@/assets/gallery/cover.jpg.asset.json";
 
 const IMAGES = [
   { asset: vital, alt: "Vital Wealth and Retirement brand" },
-  { asset: tillson, alt: "Tillson Industrial Mechanics brand" },
   { asset: rxrehab, alt: "Rx Rehab Physical Therapy brand" },
+  { asset: tillson, alt: "Tillson Industrial Mechanics brand" },
   { asset: caribbean, alt: "Caribbean Window Designs brand" },
   { asset: ehi, alt: "Energy Home Improvements brand" },
   { asset: scratch, alt: "Scratch Burger brand" },
