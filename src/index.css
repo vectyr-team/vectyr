@@ -49,6 +49,7 @@
     --iron: 220 10.5% 28%;
     --steel: 217.5 9.6% 51%;
     --mist: 210 10% 92.2%;
+    --success: 145 63% 55%;
     --flame: 18.8 100% 50%;
     --flame-hot: 18.8 100% 57.5%;
     --flame-deep: 19.6 100% 34.9%;
@@ -254,6 +255,28 @@ strong, b {
   animation-name: home-block-rise;
   animation-duration: 900ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Retainer perks visuals: bars grow once, one booked slot pulses once. */
+.home-bar { transform-box: fill-box; transform-origin: bottom; }
+@keyframes home-bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes home-slot-pulse {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+}
+.home-2027 [data-home-motion="chart"].home-motion-played .home-bar {
+  animation: home-bar-grow 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.home-2027 [data-home-motion="pulse"].home-motion-played {
+  animation-name: home-slot-pulse;
+  animation-duration: 1100ms;
+  animation-delay: 600ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-2027 [data-home-motion="chart"].home-motion-played .home-bar { animation: none; }
 }
 
 .home-2027 {

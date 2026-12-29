@@ -31,6 +31,7 @@ export default {
         iron: "hsl(var(--iron) / <alpha-value>)",
         steel: "hsl(var(--steel) / <alpha-value>)",
         mist: "hsl(var(--mist) / <alpha-value>)",
+        success: "hsl(var(--success) / <alpha-value>)",
         flame: {
           DEFAULT: "hsl(var(--flame) / <alpha-value>)",
           hot: "hsl(var(--flame-hot) / <alpha-value>)",
