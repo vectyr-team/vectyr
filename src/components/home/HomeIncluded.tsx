@@ -1,12 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
-import highlevelLogo from "@/assets/highlevel-logo.png";
 import highlevelReputation from "@/assets/highlevel-reputation.jpg";
 import { Ghost } from "./HomeUi";
 
 const ITEMS = [
   {
-    t: "The most powerful CRM, included.",
-    d: "Every retainer comes with your own HighLevel account, the most powerful CRM out there. Your lead pipeline, booking calendar, follow-ups and review requests live in one place, and you get full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
+    t: "An AI-powered business operating system, included.",
+    d: "Every retainer comes with your own HighLevel account, the all-in-one platform for capturing, nurturing and closing leads. Your lead pipeline, booking calendar, follow-ups and review requests live in one place, and you get full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
   },
   {
     t: "Reports you can read in a minute",
@@ -27,14 +26,12 @@ const label = "font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] 
 const Panel = ({
   children,
   className = "",
-  decorative = true,
 }: {
   children: ReactNode;
   className?: string;
-  decorative?: boolean;
 }) => (
   <div
-    aria-hidden={decorative || undefined}
+    aria-hidden="true"
     data-home-motion="block"
     className={"rounded-[10px] border border-hairline bg-paper shadow-[0_20px_48px_-24px_hsl(var(--void)/0.35)] overflow-hidden select-none " + className}
   >
@@ -42,32 +39,19 @@ const Panel = ({
   </div>
 );
 
+// Real HighLevel screenshot, untouched, straight on the band: multiply blends its white background into the gray.
 const AccountVisual = () => (
-  <Panel decorative={false}>
-    {/* HighLevel logo exactly as provided: full color on white, with clear space on every side. */}
-    <div className="p-5 sm:p-6 border-b border-hairline">
-      <img
-        src={highlevelLogo}
-        alt="HighLevel"
-        width={3472}
-        height={781}
-        draggable={false}
-        decoding="async"
-        className="block h-5 sm:h-6 w-auto"
-      />
-    </div>
-    {/* Real HighLevel screenshot, untouched: it fades out on its own, so it sits flush in the panel. */}
-    <img
-      src={highlevelReputation}
-      alt="HighLevel's reputation management dashboard showing review requests, reviews received and sentiment"
-      width={1320}
-      height={889}
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-      className="block w-full h-auto object-contain"
-    />
-  </Panel>
+  <img
+    src={highlevelReputation}
+    alt="HighLevel's reputation management dashboard showing review requests, reviews received and sentiment"
+    width={1320}
+    height={889}
+    loading="lazy"
+    decoding="async"
+    draggable={false}
+    data-home-motion="block"
+    className="block w-full h-auto object-contain mix-blend-multiply select-none"
+  />
 );
 
 const ReportVisual = () => {
@@ -148,20 +132,15 @@ const HomeIncluded = () => (
                 <p className="mt-3 text-lg text-coal max-w-[480px]">{it.d}</p>
                 {lead && (
                   <Ghost
-                    href="https://www.gohighlevel.com/?fp_ref=txoi1"
+                    href="https://www.gohighlevel.com/"
                     target="_blank"
-                    rel="sponsored noopener noreferrer"
+                    rel="noopener noreferrer"
                     aria-label="Learn more about HighLevel (opens in a new tab)"
                     light
                     className="mt-7 w-full sm:w-auto"
                   >
                     Learn more
                   </Ghost>
-                )}
-                {lead && (
-                  <p className="mt-3 text-[14px] leading-snug text-slate">
-                    We may earn a commission if you sign up through this link.
-                  </p>
                 )}
               </div>
               <div className={"min-w-0 " + (lead ? "lg:col-span-7" : "lg:col-span-6 lg:order-1")}>{VISUALS[index]}</div>
