@@ -190,7 +190,7 @@ const About = () => {
                   data-home-motion="block"
                   style={{ animationDelay: `${index * 70}ms` }}
                   className={
-                    "rounded-[10px] bg-frost border border-hairline p-6 sm:p-7 flex flex-col " +
+                    "rounded-[10px] bg-frost p-6 sm:p-7 flex flex-col " +
                     (index < 3 ? "lg:col-span-2" : "lg:col-span-3")
                   }
                 >
