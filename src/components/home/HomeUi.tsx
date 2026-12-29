@@ -60,6 +60,7 @@ interface LinkButtonProps {
   onClick?: MouseEventHandler<HTMLAnchorElement>;
   target?: string;
   rel?: string;
+  "aria-label"?: string;
 }
 
 // Site pages (starting with one slash) navigate in-app; everything else is a normal link

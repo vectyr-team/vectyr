@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Ghost } from "./HomeUi";
 
 const ITEMS = [
   {
-    t: "Your own HighLevel account",
-    d: "Your lead pipeline and booking calendar in one place, with full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
+    t: "The most powerful CRM, included.",
+    d: "Every retainer comes with your own HighLevel account, the most powerful CRM out there. Your lead pipeline, booking calendar and follow-ups live in one place, and you get full access. Want extra workflows, newsletters or campaigns run in it? We can take those on too.",
   },
   {
     t: "Reports you can read in a minute",
@@ -50,13 +51,13 @@ const AccountVisual = () => (
     <div className="grid grid-cols-3 divide-x divide-hairline">
       {PIPELINE.map((col) => (
         <div key={col.stage} className="min-w-0">
-          <div className={"flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-hairline " + label}>
+          <div className={"flex items-center justify-between gap-2 px-3 sm:px-4 py-3.5 sm:py-4 border-b border-hairline " + label}>
             <span className="truncate">{col.stage}</span>
             <span className="text-slate">{col.leads.length}</span>
           </div>
           <ul className="divide-y divide-hairline">
             {col.leads.map(([name, job]) => (
-              <li key={name} className="px-3 sm:px-4 py-3">
+              <li key={name} className="px-3 sm:px-4 py-4 sm:py-5">
                 <div className="text-[13px] sm:text-[14px] font-semibold leading-tight text-void">{name}</div>
                 <div className="mt-1 text-[12px] sm:text-[13px] leading-tight text-slate">{job}</div>
               </li>
@@ -66,10 +67,10 @@ const AccountVisual = () => (
       ))}
     </div>
     <div className="border-t sm:border-t-0 sm:border-l border-hairline">
-      <div className={"px-4 py-3 border-b border-hairline " + label}>This week</div>
+      <div className={"px-4 py-3.5 sm:py-4 border-b border-hairline " + label}>This week</div>
       <ul className="divide-y divide-hairline">
         {WEEK.map((d) => (
-          <li key={d.day} className="flex items-center gap-3 px-4 h-[42px]">
+          <li key={d.day} className="flex items-center gap-3 px-4 h-[46px] sm:h-[62px]">
             <span className={"w-8 flex-none " + label}>{d.day}</span>
             {d.slot ? (
               <span
@@ -151,14 +152,33 @@ const HomeIncluded = () => (
       </h2>
       <div className="mt-12 sm:mt-16 space-y-14 sm:space-y-20">
         {ITEMS.map((it, index) => {
-          const flip = index % 2 === 1;
+          const lead = index === 0;
           return (
             <div key={it.t} className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className={"lg:col-span-5 " + (flip ? "lg:order-2" : "")}>
-                <h3 className="font-headline tracking-[-0.02em] text-[26px] sm:text-[32px] text-void">{it.t}</h3>
+              <div className={lead ? "lg:col-span-5" : "lg:col-span-6 lg:order-2"}>
+                <h3
+                  className={
+                    "font-headline tracking-[-0.02em] text-void " +
+                    (lead ? "text-[30px] sm:text-[40px] !leading-[1.05]" : "text-[26px] sm:text-[32px]")
+                  }
+                >
+                  {it.t}
+                </h3>
                 <p className="mt-3 text-lg text-coal max-w-[480px]">{it.d}</p>
+                {lead && (
+                  <Ghost
+                    href="https://www.gohighlevel.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Learn more about HighLevel (opens in a new tab)"
+                    light
+                    className="mt-7 w-full sm:w-auto"
+                  >
+                    Learn more
+                  </Ghost>
+                )}
               </div>
-              <div className={"lg:col-span-7 min-w-0 " + (flip ? "lg:order-1" : "")}>{VISUALS[index]}</div>
+              <div className={"min-w-0 " + (lead ? "lg:col-span-7" : "lg:col-span-6 lg:order-1")}>{VISUALS[index]}</div>
             </div>
           );
         })}
