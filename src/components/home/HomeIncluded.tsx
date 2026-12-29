@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import highlevelLogo from "@/assets/highlevel-logo.png";
 import { Ghost } from "./HomeUi";
 
 const ITEMS = [
@@ -36,9 +37,17 @@ const STATS = [
 const label = "font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-slate";
 
 // One flat product surface per visual: rows and hairlines inside, never cards.
-const Panel = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+const Panel = ({
+  children,
+  className = "",
+  decorative = true,
+}: {
+  children: ReactNode;
+  className?: string;
+  decorative?: boolean;
+}) => (
   <div
-    aria-hidden="true"
+    aria-hidden={decorative || undefined}
     data-home-motion="block"
     className={"rounded-[10px] border border-hairline bg-paper shadow-[0_20px_48px_-24px_hsl(var(--void)/0.35)] overflow-hidden select-none " + className}
   >
@@ -47,7 +56,20 @@ const Panel = ({ children, className = "" }: { children: ReactNode; className?: 
 );
 
 const AccountVisual = () => (
-  <Panel className="grid sm:grid-cols-[minmax(0,1fr)_216px]">
+  <Panel decorative={false}>
+    {/* HighLevel logo exactly as provided: full color on white, with clear space on every side. */}
+    <div className="p-5 sm:p-6 border-b border-hairline">
+      <img
+        src={highlevelLogo}
+        alt="HighLevel"
+        width={3472}
+        height={781}
+        draggable={false}
+        decoding="async"
+        className="block h-5 sm:h-6 w-auto"
+      />
+    </div>
+    <div aria-hidden="true" className="grid sm:grid-cols-[minmax(0,1fr)_216px]">
     <div className="grid grid-cols-3 divide-x divide-hairline">
       {PIPELINE.map((col) => (
         <div key={col.stage} className="min-w-0">
@@ -85,6 +107,7 @@ const AccountVisual = () => (
           </li>
         ))}
       </ul>
+    </div>
     </div>
   </Panel>
 );
@@ -167,15 +190,20 @@ const HomeIncluded = () => (
                 <p className="mt-3 text-lg text-coal max-w-[480px]">{it.d}</p>
                 {lead && (
                   <Ghost
-                    href="https://www.gohighlevel.com/"
+                    href="https://www.gohighlevel.com/?fp_ref=txoi1"
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     aria-label="Learn more about HighLevel (opens in a new tab)"
                     light
                     className="mt-7 w-full sm:w-auto"
                   >
                     Learn more
                   </Ghost>
+                )}
+                {lead && (
+                  <p className="mt-3 text-[14px] leading-snug text-slate">
+                    We may earn a commission if you sign up through this link.
+                  </p>
                 )}
               </div>
               <div className={"min-w-0 " + (lead ? "lg:col-span-7" : "lg:col-span-6 lg:order-1")}>{VISUALS[index]}</div>
