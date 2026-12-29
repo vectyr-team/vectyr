@@ -66,7 +66,7 @@ export const PAGE_META: Record<
   about: {
     title: "About Vectyr — Twenty Years Building Brands",
     description:
-      "Meet the founder, understand the methodology, and learn why Vectyr builds brand operating systems instead of logos.",
+      "Vectyr builds your brand, then runs the local search, ads and website that turn it into booked jobs. Built for trades and local service businesses.",
     path: "/about",
   },
   team: {

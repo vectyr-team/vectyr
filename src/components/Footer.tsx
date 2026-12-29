@@ -50,8 +50,7 @@ const Footer = () => {
               className="h-20 w-auto"
             />
             <p className="font-body text-sm leading-relaxed text-muted-foreground/60 max-w-[260px]">
-              Brand infrastructure for founders who are done winging it. We extract, structure, and install your brand
-              so it runs without you in the room.
+              Vectyr is a marketing agency for trades and local service businesses. Brand first, then leads.
             </p>
             {/* Social icons */}
             <div className="flex items-center justify-center md:justify-start gap-3 mt-1">
