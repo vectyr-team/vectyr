@@ -163,16 +163,16 @@ const HomeHero = () => {
       aria-hidden="true"
       className="pointer-events-none absolute right-0 bottom-0 w-[30%] max-w-[706px] h-auto hidden md:block"
     />
-    <div className="relative flex-1 w-full max-w-[1300px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:py-20 lg:py-32 grid lg:grid-cols-12 gap-x-16 xl:gap-x-24 gap-y-10 sm:gap-y-14 items-center content-center">
+    <div className="relative flex-1 w-full max-w-[1300px] mx-auto px-6 pt-14 pb-16 sm:py-20 lg:py-32 grid lg:grid-cols-12 gap-x-16 xl:gap-x-24 gap-y-14 items-center content-center">
       <div className="lg:col-span-6">
-        <h1 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[0.98] text-void text-[40px] sm:text-[60px] xl:text-[72px]">
+        <h1 className="font-headline !font-extrabold tracking-[-0.03em] !leading-[1.08] sm:!leading-[0.98] text-void text-[40px] sm:text-[60px] xl:text-[72px]">
           We fill your calendar with booked jobs.
         </h1>
-        <p className="mt-5 sm:mt-8 text-[17px] sm:text-xl text-coal max-w-[520px]">
+        <p className="mt-7 sm:mt-8 text-[17px] sm:text-xl text-coal max-w-[520px]">
           We run your ads, your local search and your website, then answer every lead so it lands on your
           schedule. One team does all of it, with your brand built in underneath.
         </p>
-        <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 px-2 sm:px-0">
+        <div className="mt-9 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-4 px-2 sm:px-0">
           <Cta href={BOOK_URL} className="w-full sm:w-auto">
             Book a discovery call
           </Cta>
