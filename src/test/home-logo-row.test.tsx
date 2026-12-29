@@ -29,7 +29,8 @@ describe("brand logo row", () => {
     expect(logos[0]).toHaveAttribute("alt", "Vital Wealth and Retirement logo");
     expect(logos[47]).toHaveAttribute("alt", "Wicked Racks logo");
     for (const logo of logos) {
-      expect(logo).toHaveAttribute("width", logo.getAttribute("alt") === "I Am Zambia logo" ? "584" : "600");
+      const width = logo.getAttribute("alt") === "I Am Zambia logo" ? "584" : logo.getAttribute("alt") === "Powerit logo" ? "526" : "600";
+      expect(logo).toHaveAttribute("width", width);
       expect(Number(logo.getAttribute("height"))).toBeGreaterThan(0);
       expect(logo).not.toHaveAttribute("tabindex");
       expect(logo.closest("a,button")).toBeNull();

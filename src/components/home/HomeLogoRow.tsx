@@ -35,7 +35,7 @@ import nonas from "@/assets/logos/nonas.png.asset.json";
 import noshit from "@/assets/logos/noshit.png.asset.json";
 import onsite from "@/assets/logos/onsite.png.asset.json";
 import photomob from "@/assets/logos/photomob.png.asset.json";
-import powerit from "@/assets/logos/powerit.png.asset.json";
+import powerit from "@/assets/logos/powerit-updated.png.asset.json";
 import progenix from "@/assets/logos/progenix.png.asset.json";
 import qonfab from "@/assets/logos/qonfab.png.asset.json";
 import quake from "@/assets/logos/quake.png.asset.json";
@@ -85,7 +85,7 @@ const LOGOS = [
   { asset: noshit, alt: "No Sh!t logo", width: 600, height: 321 },
   { asset: onsite, alt: "On-Site Wedding and Event Sitters logo", width: 600, height: 239 },
   { asset: photomob, alt: "Photomob logo", width: 600, height: 156 },
-  { asset: powerit, alt: "Powerit logo", width: 600, height: 184 },
+  { asset: powerit, alt: "Powerit logo", width: 526, height: 134 },
   { asset: progenix, alt: "Progenix logo", width: 600, height: 133 },
   { asset: qonfab, alt: "Qonfab logo", width: 600, height: 181 },
   { asset: quake, alt: "Quake logo", width: 600, height: 211 },
