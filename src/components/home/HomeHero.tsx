@@ -161,7 +161,7 @@ const HomeHero = () => {
       src={orangeStripes.url}
       alt=""
       aria-hidden="true"
-      className="pointer-events-none absolute right-0 bottom-0 w-[80%] max-w-none h-auto hidden md:block"
+      className="pointer-events-none absolute right-0 bottom-0 w-[80%] max-w-none h-auto"
     />
     <div className="relative flex-1 w-full max-w-[1300px] mx-auto px-6 pt-14 pb-16 sm:py-20 lg:py-32 grid lg:grid-cols-12 gap-x-16 xl:gap-x-24 gap-y-14 items-center content-center">
       <div className="lg:col-span-6">
