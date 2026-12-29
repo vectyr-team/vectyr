@@ -6,7 +6,7 @@ import {
   planSummary,
   type PlanId,
 } from "@/lib/home-plans";
-import { Big, Cta, Tick, primaryButtonClass, secondaryButtonClass } from "./HomeUi";
+import { Big, Cta, Tick } from "./HomeUi";
 
 interface PickProps {
   picked: PlanId[];
@@ -44,18 +44,20 @@ const Plans = ({ picked, toggle }: PickProps) => (
             onClick={() => toggle(s.id)}
             aria-pressed={on}
             className={
-              "mt-10 !px-4 " + (on ? primaryButtonClass : secondaryButtonClass(true))
+              "mt-10 flex w-full items-center gap-3 rounded-[6px] border-2 px-5 py-4 text-left font-semibold text-void cursor-pointer transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flame " +
+              (on ? "border-flame bg-paper" : "border-hairline bg-paper hover:border-iron")
             }
           >
-            <span>
-              {on ? (
-                <>
-                  <Tick className="w-5 h-5 text-paper" /> In your plan
-                </>
-              ) : (
-                "Add to my plan"
-              )}
+            <span
+              aria-hidden
+              className={
+                "flex h-5 w-5 flex-none items-center justify-center rounded-[4px] border-2 transition-colors " +
+                (on ? "border-flame bg-flame" : "border-iron bg-paper")
+              }
+            >
+              {on && <Tick className="w-3.5 h-3.5 text-paper" />}
             </span>
+            {on ? "In your plan" : "Add to my plan"}
           </button>
         </article>
       );
