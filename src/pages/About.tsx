@@ -183,22 +183,42 @@ const About = () => {
               </p>
             </div>
 
-            <ul className="mt-12 sm:mt-16 border-t border-hairline">
-              {PRINCIPLES.map((item, index) => (
-                <li
-                  key={item.title}
-                  data-home-motion="block"
-                  style={{ animationDelay: `${index * 60}ms` }}
-                  className="border-b border-hairline py-7 sm:py-9 grid lg:grid-cols-12 gap-3 lg:gap-12 items-baseline"
-                >
-                  <h3 className="lg:col-span-5 font-headline tracking-[-0.02em] !leading-[1.15] text-[22px] sm:text-[26px] text-void text-balance">
-                    {item.title}
-                  </h3>
-                  <p className="lg:col-span-7 text-[16px] sm:text-[17px] leading-relaxed text-coal">
-                    {item.body}
-                  </p>
-                </li>
-              ))}
+            <ul className="mt-12 sm:mt-14 grid md:grid-cols-2 gap-5 lg:gap-6">
+              {PRINCIPLES.map((item, index) => {
+                const isClosing = index === PRINCIPLES.length - 1;
+                return (
+                  <li
+                    key={item.title}
+                    data-home-motion="block"
+                    style={{ animationDelay: `${index * 70}ms` }}
+                    className={
+                      "rounded-[10px] bg-frost border border-hairline p-7 sm:p-9 " +
+                      (isClosing
+                        ? "md:col-span-2 grid md:grid-cols-12 gap-4 md:gap-10 md:items-center"
+                        : "flex flex-col")
+                    }
+                  >
+                    <div className={"flex items-start gap-3.5" + (isClosing ? " md:col-span-5" : "")}>
+                      <span
+                        data-home-motion="accent"
+                        aria-hidden="true"
+                        className="home-skew shrink-0 inline-block w-[6px] h-[20px] bg-flame mt-1"
+                      />
+                      <h3 className="font-headline tracking-[-0.02em] !leading-[1.15] text-[22px] sm:text-[25px] text-void text-balance">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p
+                      className={
+                        "text-[15.5px] sm:text-[16px] leading-relaxed text-coal " +
+                        (isClosing ? "md:col-span-7 pl-[20px] md:pl-0" : "mt-4 pl-[20px]")
+                      }
+                    >
+                      {item.body}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
