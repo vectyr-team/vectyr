@@ -2,8 +2,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { installDomGuard } from "./lib/dom-guard";
+import { installConversionTracking } from "./lib/conversion-tracking";
 
 installDomGuard();
+installConversionTracking();
 
 const rootElement = document.getElementById("root");
 

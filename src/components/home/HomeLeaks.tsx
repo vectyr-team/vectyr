@@ -16,7 +16,7 @@ const LEAKS = [
   {
     icon: PhoneMissed,
     n: "The call hits voicemail.",
-    d: "They called while you were on a roof. At 2:16 they called the next guy.",
+    d: "They called while you were on a roof. Two minutes later they called the next guy.",
   },
   {
     icon: MonitorX,
