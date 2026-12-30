@@ -50,7 +50,7 @@ const Footer = () => {
               className="h-20 w-auto"
             />
             <p className="font-body text-sm leading-relaxed text-muted-foreground/60 max-w-[260px]">
-              Vectyr is a marketing agency for trades and local service businesses. Brand first, then leads.
+              Marketing for trades and local service businesses. We build the brand, then put it to work bringing in leads.
             </p>
             {/* Social icons */}
             <div className="flex items-center justify-center md:justify-start gap-3 mt-1">
